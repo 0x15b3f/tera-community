@@ -8,7 +8,7 @@
       </div>
       <h2 style="justify-content:center">وصلتنا رسالتك</h2>
       <p class="body">شكراً يا معلم، هنراجعها ونكلمك في أقرب وقت. لو الواتساب ماتفتحش لوحده، اضغط الزرار:</p>
-      @if ($waUrl)
+      @if (! empty($waUrl ?? null))
         <a class="abtn solid" style="display:inline-flex;margin-top:10px;background:var(--wa)" href="{{ $waUrl }}" target="_blank" rel="noopener"><svg class="ic" style="width:16px;height:16px"><use href="#i-phone"/></svg>كمّل على واتساب</a><br>
       @endif
       <a class="abtn solid" style="display:inline-flex;margin-top:12px" href="{{ route('home') }}" wire:navigate>رجوع للرئيسية</a>
