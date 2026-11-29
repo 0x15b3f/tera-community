@@ -1,0 +1,83 @@
+<div>
+    <div class="appbar">
+      <div class="brand">
+        <img src="{{ asset('images/logo-icon.svg') }}" width="36" height="36" alt="">
+        <div class="wm">{{ setting('site.name', 'تيره') }}<small>{{ setting('site.tagline', 'دليل خدمات القرية') }}</small></div>
+      </div>
+      <div class="grow"></div>
+      <a class="loc-chip" href="{{ route('nearby') }}" wire:navigate><svg class="ic"><use href="#i-pin"/></svg>قرية {{ setting('site.name', 'تيره') }}</a>
+      <a class="round-btn" href="{{ route('community') }}" wire:navigate aria-label="أخبار المجتمع"><svg class="ic"><use href="#i-bell"/></svg><span class="dot"></span></a>
+    </div>
+
+    <div class="hero">
+      <h1>{{ setting('site.hero_title') }}</h1>
+      <p>{{ str_replace('١٥٠', ar_num($placesCount), setting('site.hero_sub')) }}</p>
+      <form class="search search-form" action="{{ route('search') }}" method="GET" role="search">
+        <svg class="ic"><use href="#i-search"/></svg>
+        <input type="search" name="q" value="{{ request('q') }}" placeholder="دوّر على مطعم، دكتور، مدرس، محل موبايل…" aria-label="بحث">
+      </form>
+      <div class="chips">
+        <a class="chip" href="{{ route('nearby') }}" wire:navigate><svg class="ic"><use href="#i-target"/></svg>الأقرب لي</a>
+        <a class="chip" href="{{ route('nearby', ['open' => 1]) }}" wire:navigate><svg class="ic"><use href="#i-clock"/></svg>مفتوح دلوقتي</a>
+        <a class="chip" href="{{ route('offers') }}" wire:navigate><svg class="ic"><use href="#i-tag"/></svg>عروض النهارده</a>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head">
+        <h2><svg class="ic"><use href="#i-grid"/></svg>التصنيفات</h2>
+        <a href="{{ route('more') }}" wire:navigate>عرض الكل<svg class="ic"><use href="#i-chev"/></svg></a>
+      </div>
+      <div class="cat-grid">
+        @foreach ($categories as $category)
+          <a class="cat" href="{{ route('category', $category->slug) }}" wire:navigate>
+            <div class="ci {{ $category->theme }}"><svg class="ic"><use href="#{{ $category->icon }}"/></svg></div>{{ $category->name }}
+          </a>
+        @endforeach
+      </div>
+    </div>
+
+    @if ($offers->isNotEmpty())
+      <div class="sec">
+        <div class="sec-head">
+          <h2><svg class="ic"><use href="#i-tag"/></svg>عروض وإعلانات</h2>
+          <a href="{{ route('offers') }}" wire:navigate>كل العروض<svg class="ic"><use href="#i-chev"/></svg></a>
+        </div>
+        <div class="hscroll">
+          @foreach ($offers as $offer)
+            <x-partials.offer-card :offer="$offer" />
+          @endforeach
+        </div>
+      </div>
+    @endif
+
+    <div class="sec">
+      <div class="sec-head">
+        <h2><svg class="ic"><use href="#i-target"/></svg>الأقرب ليك</h2>
+        <a href="{{ route('nearby') }}" wire:navigate>الخريطة<svg class="ic"><use href="#i-chev"/></svg></a>
+      </div>
+      @foreach ($nearby as $place)
+        <x-partials.place-card :place="$place" :actions="false" />
+      @endforeach
+    </div>
+
+    @if ($latestPost)
+      <div class="sec">
+        <div class="sec-head">
+          <h2><svg class="ic"><use href="#i-news"/></svg>آخر أخبار المجتمع</h2>
+          <a href="{{ route('community') }}" wire:navigate>المجتمع<svg class="ic"><use href="#i-chev"/></svg></a>
+        </div>
+        <a class="news-card" href="{{ route('community') }}" wire:navigate style="display:flex">
+          <div class="ni t-green"><svg class="ic"><use href="#i-users"/></svg></div>
+          <div><h3>{{ $latestPost->title }}</h3><p>{{ $latestPost->source ? $latestPost->source.' · ' : '' }}{{ $latestPost->ago() }}</p></div>
+        </a>
+      </div>
+    @endif
+
+    <a class="vbanner" href="{{ route('about') }}" wire:navigate style="display:flex">
+      <div class="vi"><svg class="ic" style="color:var(--amber)"><use href="#i-landmark"/></svg></div>
+      <div><h3>اعرف أكتر عن {{ setting('site.name', 'تيره') }}</h3><p>تاريخ القرية، إنجازاتها، وصفحة وفاء لشهدائها</p></div>
+    </a>
+
+    <x-partials.bnav active="home" />
+</div>

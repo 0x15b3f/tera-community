@@ -1,0 +1,78 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Place;
+use App\Models\Teacher;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class PublicPagesTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->seed();
+    }
+
+    public function test_static_pages_render(): void
+    {
+        $routes = ['/', '/search', '/nearby', '/offers', '/community', '/about',
+            '/martyrs', '/teachers', '/drivers', '/more', '/contact',
+            '/eservices', '/mobile', '/attara', '/ads'];
+
+        foreach ($routes as $route) {
+            $this->get($route)->assertOk();
+        }
+    }
+
+    public function test_home_shows_categories_and_nearest_places(): void
+    {
+        $nearest = \App\Models\Place::withDistance(
+            Place::active()->with(['category', 'hours', 'tags'])->get(),
+            (float) setting('site.village_lat'),
+            (float) setting('site.village_lng')
+        )->first();
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('كل خدمات قريتك')
+            ->assertSee('مطاعم')
+            ->assertSee($nearest->name);
+    }
+
+    public function test_category_page_lists_its_places(): void
+    {
+        $this->get('/c/restaurants')
+            ->assertOk()
+            ->assertSee('مطعم البركة')
+            ->assertDontSee('صيدلية الشفاء');
+    }
+
+    public function test_place_page_renders(): void
+    {
+        $place = Place::where('name', 'عيادة د. أحمد سمير')->firstOrFail();
+
+        $this->get('/p/'.$place->slug)
+            ->assertOk()
+            ->assertSee($place->name)
+            ->assertSee('مواعيد العمل');
+    }
+
+    public function test_teacher_page_renders(): void
+    {
+        $teacher = Teacher::where('type', 'center')->firstOrFail();
+
+        $this->get('/t/'.$teacher->slug)->assertOk()->assertSee($teacher->name);
+    }
+
+    public function test_inactive_place_is_not_public(): void
+    {
+        $place = Place::firstOrFail();
+        $place->update(['is_active' => false]);
+
+        $this->get('/p/'.$place->slug)->assertNotFound();
+    }
+}
