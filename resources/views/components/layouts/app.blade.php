@@ -7,7 +7,7 @@
     <meta name="description" content="{{ setting('site.tagline', 'دليل خدمات القرية') }} — {{ setting('site.hero_sub') }}">
     <meta name="theme-color" content="#0F5138">
     <link rel="icon" href="{{ asset('images/logo-icon.svg') }}" type="image/svg+xml">
-    <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
+    <link rel="manifest" href="{{ asset('manifest.webmanifest') }}" crossorigin="use-credentials">
     <link rel="apple-touch-icon" href="{{ asset('icons/apple-touch-icon.png') }}">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
