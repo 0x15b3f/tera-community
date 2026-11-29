@@ -1,7 +1,7 @@
 <div>
     <div class="appbar">
       <div class="brand">
-        <img src="{{ asset('images/logo-icon.svg') }}" width="36" height="36" alt="">
+        <img src="{{ asset('images/logo-icon.svg') }}" width="36" height="36" alt="شعار تيره">
         <div class="wm">{{ setting('site.name', 'تيره') }}<small>{{ setting('site.tagline', 'دليل خدمات القرية') }}</small></div>
       </div>
       <div class="grow"></div>

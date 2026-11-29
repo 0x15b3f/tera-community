@@ -11,6 +11,10 @@ class DriversPage extends Component
     {
         return view('livewire.drivers-page', [
             'drivers' => Driver::active()->get(),
-        ])->layout('components.layouts.app', ['title' => 'سواقين المواصلات']);
+        ])->layout('components.layouts.app', [
+            'title' => 'سواقين المواصلات',
+            'description' => 'أرقام سواقين المواصلات في قرية تيره (تيرة) وخطوطهم ومواعيدهم.',
+            'noindex' => ! config('tera.index_directory'),
+        ]);
     }
 }

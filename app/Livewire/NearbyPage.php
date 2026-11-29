@@ -52,6 +52,9 @@ class NearbyPage extends Component
             'top' => $places->take(3),
             'centerLat' => $lat,
             'centerLng' => $lng,
-        ])->layout('components.layouts.app', ['title' => 'حواليك']);
+        ])->layout('components.layouts.app', [
+            'title' => 'حواليك',
+            'description' => 'اعرف أقرب الخدمات ليك في قرية تيره على الخريطة: مطاعم وصيدليات وعيادات ومحلات، والمفتوح دلوقتي.',
+        ]);
     }
 }

@@ -27,6 +27,36 @@ class Home extends Component
             'latestPost' => Post::published()->first(),
             'placesCount' => $places->count(),
             'teachersCount' => Teacher::active()->count(),
-        ])->layout('components.layouts.app', ['title' => 'الرئيسية']);
+        ])->layout('components.layouts.app', [
+            'title' => 'الرئيسية',
+            'fullTitle' => 'تيره (تيرة) — دليل خدمات قرية تيره: مطاعم، صيدليات، عيادات، مدرسين وأخبار',
+            'description' => 'موقع قرية تيره (تيرة) الرسمي: دليل خدمات القرية في مكان واحد. مطاعم وكافيهات وصيدليات وعيادات ومدرسين وسناتر ومحلات موبايل ومواصلات وعروض وأخبار أهل تيره، وكل خدمة على الخريطة قريبة منك.',
+            'schema' => [
+                '@context' => 'https://schema.org',
+                '@graph' => [
+                    [
+                        '@type' => 'WebSite',
+                        '@id' => url('/').'#website',
+                        'url' => url('/'),
+                        'name' => 'تيره — دليل خدمات القرية',
+                        'alternateName' => ['تيرة', 'قرية تيره', 'دليل تيره', 'Tera', 'Tira'],
+                        'inLanguage' => 'ar',
+                        'potentialAction' => [
+                            '@type' => 'SearchAction',
+                            'target' => url('/search').'?q={search_term_string}',
+                            'query-input' => 'required name=search_term_string',
+                        ],
+                    ],
+                    [
+                        '@type' => 'Organization',
+                        '@id' => url('/').'#org',
+                        'name' => 'دليل خدمات تيره',
+                        'url' => url('/'),
+                        'logo' => asset('icons/icon-512.png'),
+                        'sameAs' => array_column(config('tera.facebook_pages', []), 'url'),
+                    ],
+                ],
+            ],
+        ]);
     }
 }

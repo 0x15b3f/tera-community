@@ -25,6 +25,9 @@ class CommunityPage extends Component
         return view('livewire.community-page', [
             'posts' => $query->take(30)->get(),
             'filters' => ['all' => 'الكل'] + Post::KINDS,
-        ])->layout('components.layouts.app', ['title' => 'المجتمع']);
+        ])->layout('components.layouts.app', [
+            'title' => 'المجتمع',
+            'description' => 'أخبار قرية تيره: إعلانات ومفقودات ووظائف وأخبار مجتمع أهل تيره (تيرة) أولًا بأول.',
+        ]);
     }
 }

@@ -62,6 +62,9 @@ class ContactPage extends Component
     {
         return view('livewire.contact-page', [
             'types' => Message::TYPES,
-        ])->layout('components.layouts.app', ['title' => 'كلمنا']);
+        ])->layout('components.layouts.app', [
+            'title' => 'كلمنا',
+            'description' => 'كلم إدارة موقع تيره (تيرة): أضف خدمتك أو إعلانك أو ابعت خبر أو معلومة عن القرية.',
+        ]);
     }
 }

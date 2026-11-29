@@ -14,6 +14,9 @@ class AboutPage extends Component
             'stats' => Stat::active()->get(),
             'timeline' => AboutItem::ofType('timeline')->get(),
             'achievements' => AboutItem::ofType('achievement')->get(),
-        ])->layout('components.layouts.app', ['title' => 'عن القرية']);
+        ])->layout('components.layouts.app', [
+            'title' => 'عن القرية',
+            'description' => 'تاريخ قرية تيره (تيرة) وإنجازاتها وأهم محطاتها، وصفحة وفاء لشهداء القرية.',
+        ]);
     }
 }

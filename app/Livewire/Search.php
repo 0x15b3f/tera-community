@@ -32,6 +32,9 @@ class Search extends Component
         return view('livewire.search', [
             'places' => $places,
             'teachers' => $teachers,
-        ])->layout('components.layouts.app', ['title' => 'بحث']);
+        ])->layout('components.layouts.app', [
+            'title' => 'بحث',
+            'noindex' => true,
+        ]);
     }
 }

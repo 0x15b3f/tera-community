@@ -3,8 +3,43 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>{{ $title ?? 'الرئيسية' }} — {{ setting('site.name', 'تيره') }}</title>
-    <meta name="description" content="{{ setting('site.tagline', 'دليل خدمات القرية') }} — {{ setting('site.hero_sub') }}">
+@php
+    $siteName = setting('site.name', 'تيره');
+    $pageTitle = $fullTitle ?? (($title ?? 'الرئيسية').' — '.$siteName.' (تيرة)');
+    $pageDescription = $description ?? (setting('site.tagline', 'دليل خدمات القرية').' — '.setting('site.hero_sub'));
+    $pageUrl = $canonical ?? url()->current();
+    $pageImage = $ogImage ?? asset('images/og-cover.png');
+    $pageType = $ogType ?? 'website';
+    $pageNoindex = $noindex ?? false;
+@endphp
+    <title>{{ $pageTitle }}</title>
+    <meta name="description" content="{{ $pageDescription }}">
+    <meta name="keywords" content="{{ $keywords ?? 'تيره, تيرة, قرية تيره, قرية تيرة, دليل خدمات تيره, مطاعم تيره, صيدليات تيره, عيادات تيره, مدرسين تيره, سناتر تيره, أخبار تيره' }}">
+    <meta name="robots" content="{{ $pageNoindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1' }}">
+    <link rel="canonical" href="{{ $pageUrl }}">
+    <meta name="geo.region" content="EG">
+    <meta property="og:site_name" content="{{ $siteName }} — دليل خدمات القرية">
+    <meta property="og:locale" content="ar_AR">
+    <meta property="og:type" content="{{ $pageType }}">
+    <meta property="og:title" content="{{ $pageTitle }}">
+    <meta property="og:description" content="{{ $pageDescription }}">
+    <meta property="og:url" content="{{ $pageUrl }}">
+    <meta property="og:image" content="{{ $pageImage }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $pageTitle }}">
+    <meta name="twitter:description" content="{{ $pageDescription }}">
+    <meta name="twitter:image" content="{{ $pageImage }}">
+    @if (config('tera.google_verification'))
+    <meta name="google-site-verification" content="{{ config('tera.google_verification') }}">
+    @endif
+    @if (config('tera.bing_verification'))
+    <meta name="msvalidate.01" content="{{ config('tera.bing_verification') }}">
+    @endif
+    @isset($schema)
+    <script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
+    @endisset
     <meta name="author" content="Ismail Mohamed, محمد فوزي">
     <meta name="theme-color" content="#0F5138">
     <link rel="icon" href="{{ asset('images/logo-icon.svg') }}" type="image/svg+xml">

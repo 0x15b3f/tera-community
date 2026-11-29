@@ -53,6 +53,10 @@ class TeachersPage extends Component
             'teachers' => $teachers,
             'subjects' => ['all' => 'كل المواد', 'رياضيات' => 'رياضيات', 'عربي' => 'عربي', 'إنجليزي' => 'إنجليزي', 'علوم' => 'علوم'],
             'stages' => ['all' => 'كل المراحل', 'ابتدائي' => 'ابتدائي', 'إعدادي' => 'إعدادي', 'ثانوي' => 'ثانوي'],
-        ])->layout('components.layouts.app', ['title' => 'المدرسين والسناتر']);
+        ])->layout('components.layouts.app', [
+            'title' => 'المدرسين والسناتر',
+            'description' => 'المدرسين وسناتر الدروس في قرية تيره (تيرة): المواد والمراحل والمواعيد وأرقام التواصل.',
+            'noindex' => ! config('tera.index_directory'),
+        ]);
     }
 }

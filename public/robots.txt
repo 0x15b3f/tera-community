@@ -1,2 +1,7 @@
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /admin
+Disallow: /livewire
+Disallow: /search
+
+Sitemap: https://tera-app.infinityfree.me/sitemap.xml

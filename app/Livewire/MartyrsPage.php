@@ -11,6 +11,9 @@ class MartyrsPage extends Component
     {
         return view('livewire.martyrs-page', [
             'martyrs' => Martyr::active()->get(),
-        ])->layout('components.layouts.app', ['title' => 'الشهداء']);
+        ])->layout('components.layouts.app', [
+            'title' => 'الشهداء',
+            'description' => 'صفحة وفاء لشهداء قرية تيره (تيرة): أسماء من ضحّوا بأرواحهم، نذكرهم ونفتخر بهم.',
+        ]);
     }
 }

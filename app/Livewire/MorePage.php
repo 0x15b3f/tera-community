@@ -13,6 +13,9 @@ class MorePage extends Component
             'categories' => Category::active()->ordered()
                 ->withCount(['places' => fn ($q) => $q->where('is_active', true)])
                 ->get(),
-        ])->layout('components.layouts.app', ['title' => 'المزيد']);
+        ])->layout('components.layouts.app', [
+            'title' => 'المزيد',
+            'noindex' => true,
+        ]);
     }
 }

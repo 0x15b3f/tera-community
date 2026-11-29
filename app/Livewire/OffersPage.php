@@ -34,6 +34,9 @@ class OffersPage extends Component
                 'supermarkets' => 'سوبر ماركت',
                 'featured' => 'إعلانات مميزة',
             ],
-        ])->layout('components.layouts.app', ['title' => 'العروض']);
+        ])->layout('components.layouts.app', [
+            'title' => 'العروض',
+            'description' => 'عروض وإعلانات محلات وخدمات قرية تيره (تيرة): خصومات وعروض اليوم من المطاعم والمحلات والسناتر.',
+        ]);
     }
 }

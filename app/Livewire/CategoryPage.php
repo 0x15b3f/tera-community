@@ -48,6 +48,11 @@ class CategoryPage extends Component
         return view('livewire.category-page', [
             'places' => $places,
             'total' => $this->category->places()->where('is_active', true)->count(),
-        ])->layout('components.layouts.app', ['title' => $this->category->name]);
+        ])->layout('components.layouts.app', [
+            'title' => $this->category->name,
+            'description' => $this->category->name.' في قرية تيره (تيرة): دليل كامل بالأماكن والأرقام والعناوين على الخريطة.',
+            'canonical' => route('category', $this->category->slug),
+            'noindex' => ! config('tera.index_directory'),
+        ]);
     }
 }

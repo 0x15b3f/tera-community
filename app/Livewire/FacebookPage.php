@@ -10,6 +10,9 @@ class FacebookPage extends Component
     {
         return view('livewire.facebook-page', [
             'pages' => config('tera.facebook_pages', []),
-        ])->layout('components.layouts.app', ['title' => 'أخبار فيسبوك']);
+        ])->layout('components.layouts.app', [
+            'title' => 'أخبار فيسبوك',
+            'description' => 'آخر منشورات صفحات قرية تيره (تيرة) الرسمية على فيسبوك، جوه موقع دليل خدمات تيره.',
+        ]);
     }
 }

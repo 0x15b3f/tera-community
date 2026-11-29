@@ -60,6 +60,47 @@ Route::get('/ads', CategoryPage::class)->defaults('category', 'ads')->name('ads'
 
 /*
 |--------------------------------------------------------------------------
+| SEO: sitemap.xml (dynamic, follows the domain the site is served from)
+|--------------------------------------------------------------------------
+*/
+Route::get('/sitemap.xml', function () {
+    $urls = [];
+    $add = function (string $loc, $lastmod = null, string $freq = 'weekly', string $prio = '0.6') use (&$urls) {
+        $urls[] = compact('loc', 'lastmod', 'freq', 'prio');
+    };
+
+    $add(route('home'), now(), 'daily', '1.0');
+    foreach (['about', 'community', 'offers', 'nearby', 'facebook', 'martyrs', 'contact'] as $name) {
+        $add(route($name), null, 'weekly', '0.7');
+    }
+
+    if (config('tera.index_directory')) {
+        $add(route('teachers'), null, 'weekly', '0.6');
+        $add(route('drivers'), null, 'monthly', '0.5');
+        foreach (\App\Models\Category::active()->get() as $c) {
+            $add(route('category', $c->slug), $c->updated_at, 'weekly', '0.7');
+        }
+        foreach (\App\Models\Place::active()->get() as $p) {
+            $add(route('place', $p->slug), $p->updated_at, 'weekly', '0.8');
+        }
+        foreach (\App\Models\Teacher::active()->get() as $t) {
+            $add(route('teacher', $t->slug), $t->updated_at, 'monthly', '0.5');
+        }
+    }
+
+    $xml = '<?xml version="1.0" encoding="UTF-8"?>'."\n".'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'."\n";
+    foreach ($urls as $u) {
+        $xml .= '  <url><loc>'.e($u['loc']).'</loc>'
+            .($u['lastmod'] ? '<lastmod>'.$u['lastmod']->toAtomString().'</lastmod>' : '')
+            .'<changefreq>'.$u['freq'].'</changefreq><priority>'.$u['prio'].'</priority></url>'."\n";
+    }
+    $xml .= '</urlset>'."\n";
+
+    return response($xml, 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
+})->name('sitemap');
+
+/*
+|--------------------------------------------------------------------------
 | Admin
 |--------------------------------------------------------------------------
 */

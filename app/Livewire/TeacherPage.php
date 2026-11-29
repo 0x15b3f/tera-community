@@ -29,6 +29,11 @@ class TeacherPage extends Component
         return view('livewire.teacher-page', [
             'teacher' => $this->teacher,
             'distance' => $distance,
-        ])->layout('components.layouts.app', ['title' => $this->teacher->name]);
+        ])->layout('components.layouts.app', [
+            'title' => $this->teacher->name,
+            'description' => $this->teacher->name.' — '.($this->teacher->subject ?: 'مدرس').' في قرية تيره (تيرة). المراحل والمواعيد وطرق التواصل.',
+            'canonical' => route('teacher', $this->teacher->slug),
+            'noindex' => ! config('tera.index_directory'),
+        ]);
     }
 }
