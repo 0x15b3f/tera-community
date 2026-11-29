@@ -17,7 +17,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap">
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v={{ @filemtime(public_path('css/app.css')) ?: 1 }}">
     @livewireStyles
     @stack('head')
 </head>
@@ -41,6 +41,6 @@
 @endphp
 <x-partials.bnav :active="$navActive" />
 @livewireScripts
-<script src="{{ asset('pwa-install.js') }}" defer></script>
+<script src="{{ asset('pwa-install.js') }}?v=2" defer></script>
 </body>
 </html>
