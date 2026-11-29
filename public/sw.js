@@ -1,4 +1,4 @@
-const CACHE = 'tera-v1';
+const CACHE = 'tera-v2';
 const SHELL = ['/offline.html', '/css/app.css', '/images/logo-icon.svg', '/icons/icon-192.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -15,7 +15,13 @@ self.addEventListener('fetch', e => {
     e.respondWith(fetch(req).catch(() => caches.match('/offline.html')));
     return;
   }
-  if (/\.(css|svg|png|jpg|jpeg|webp|woff2?)$/.test(url.pathname)) {
+  if (/\.css$/.test(url.pathname)) {
+    e.respondWith(fetch(req).then(res => {
+      const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); return res;
+    }).catch(() => caches.match(req)));
+    return;
+  }
+  if (/\.(svg|png|jpg|jpeg|webp|woff2?)$/.test(url.pathname)) {
     e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => {
       const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); return res;
     })));

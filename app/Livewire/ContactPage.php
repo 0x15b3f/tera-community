@@ -17,6 +17,8 @@ class ContactPage extends Component
 
     public bool $sent = false;
 
+    public string $waUrl = '';
+
     public function mount(): void
     {
         $type = (string) request('type', 'ad');
@@ -40,8 +42,20 @@ class ContactPage extends Component
 
         Message::create($data + ['status' => 'new']);
 
+        $label = Message::TYPES[$data['type']] ?? $data['type'];
+        $text = "طلب جديد من موقع تيره\n"
+            ."النوع: {$label}\n"
+            ."الاسم: {$data['name']}\n"
+            ."الموبايل: {$data['phone']}"
+            .(filled($data['body'] ?? null) ? "\nالتفاصيل: {$data['body']}" : '');
+
+        $this->waUrl = 'https://wa.me/'.preg_replace('/\D+/', '', (string) setting('contact.whatsapp', '201016283173'))
+            .'?text='.rawurlencode($text);
+
         $this->reset('name', 'phone', 'body');
         $this->sent = true;
+
+        $this->redirect($this->waUrl);
     }
 
     public function render()

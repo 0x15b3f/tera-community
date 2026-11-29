@@ -26,5 +26,4 @@
     <a href="{{ route('search') }}" wire:navigate><span class="mi t-brown"><svg class="ic"><use href="#i-search"/></svg></span>بحث</a>
   </div>
 
-  <x-partials.bnav active="more" />
 </div>

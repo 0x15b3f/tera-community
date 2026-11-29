@@ -6,13 +6,13 @@
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased}
 body{font-family:'Cairo','Noto Sans Arabic',sans-serif;background:var(--cream);color:var(--ink);direction:rtl}
-.page{width:390px;margin:0 auto;background:var(--cream);min-height:100vh;padding-bottom:14px}
+.page{width:100%;max-width:430px;margin:0 auto;background:var(--cream);min-height:100vh;padding-bottom:104px}
 .ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .ic.f{fill:currentColor;stroke:none}
 b,strong{font-weight:800}
 
 /* app bar */
-.appbar{display:flex;align-items:center;gap:10px;padding:14px 16px 8px}
+.appbar{display:flex;align-items:center;gap:10px;padding:14px 16px 8px;position:sticky;top:0;z-index:40;background:var(--cream)}
 .appbar .grow{flex:1}
 .loc-chip{display:flex;align-items:center;gap:5px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;color:var(--g800)}
 .loc-chip .ic{width:14px;height:14px;color:var(--green)}
@@ -109,14 +109,14 @@ b,strong{font-weight:800}
 .vbanner p{font-size:11px;opacity:.8;font-weight:600;z-index:1;margin-top:2px}
 
 /* bottom nav */
-.bnav{margin:16px 14px 0;background:#fff;border:1px solid var(--line);border-radius:20px;display:flex;justify-content:space-around;padding:9px 6px;box-shadow:var(--sh)}
+.bnav{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:402px;z-index:50;background:#fff;border:1px solid var(--line);border-radius:20px;display:flex;justify-content:space-around;padding:9px 6px;box-shadow:var(--sh2)}
 .bnav .bi{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9.5px;font-weight:700;color:var(--muted);width:56px;padding-top:2px}
 .bnav .bi .ic{width:21px;height:21px}
 .bnav .bi.on{color:var(--g800)}
 .bnav .bi.on .icwrap{background:var(--green-soft);border-radius:12px;padding:4px 12px}
 
 /* inner page header */
-.ihead{display:flex;align-items:center;gap:10px;padding:14px 16px 6px}
+.ihead{display:flex;align-items:center;gap:10px;padding:14px 16px 6px;position:sticky;top:0;z-index:40;background:var(--cream)}
 .ihead h1{font-size:17px;font-weight:900;color:var(--g900);flex:1}
 .back{width:36px;height:36px;border-radius:12px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--g800)}
 
@@ -325,3 +325,7 @@ button{font-family:inherit;cursor:pointer}
 .phots img{width:100%;height:100%;object-fit:cover;border-radius:12px}
 .post .pimg img{width:100%;display:block}
 [wire\:loading].spin{opacity:.6}
+
+/* developer credit */
+.credit{text-align:center;font-size:11.5px;color:var(--muted);font-weight:700;margin:22px 14px 0}
+.credit strong{color:var(--g800);font-weight:900}

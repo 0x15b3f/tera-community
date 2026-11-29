@@ -65,5 +65,4 @@
     <a class="abtn solid" style="display:flex;justify-content:center;margin:12px 0 4px" href="{{ route('more') }}" wire:navigate>شوف كل التصنيفات</a>
   </div>
 
-  <x-partials.bnav active="nearby" />
 </div>

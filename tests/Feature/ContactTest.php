@@ -26,7 +26,8 @@ class ContactTest extends TestCase
             ->set('body', 'عايز أضيف محلي على الموقع')
             ->call('submit')
             ->assertHasNoErrors()
-            ->assertSet('sent', true);
+            ->assertSet('sent', true)
+            ->assertRedirectContains('https://wa.me/201016283173?text=');
 
         $this->assertDatabaseHas('messages', [
             'name' => 'أحمد صاحب محل',

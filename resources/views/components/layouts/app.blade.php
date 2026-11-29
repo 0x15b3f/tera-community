@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>{{ $title ?? 'الرئيسية' }} — {{ setting('site.name', 'تيره') }}</title>
     <meta name="description" content="{{ setting('site.tagline', 'دليل خدمات القرية') }} — {{ setting('site.hero_sub') }}">
+    <meta name="author" content="Ismail Mohamed, محمد فوزي">
     <meta name="theme-color" content="#0F5138">
     <link rel="icon" href="{{ asset('images/logo-icon.svg') }}" type="image/svg+xml">
     <link rel="manifest" href="{{ asset('manifest.webmanifest') }}" crossorigin="use-credentials">
@@ -25,7 +26,20 @@
     <x-partials.icons />
 
     {{ $slot }}
+
+    <x-partials.credit />
 </div>
+@php
+    $navActive = match (true) {
+        request()->routeIs('home') => 'home',
+        request()->routeIs('nearby') => 'nearby',
+        request()->routeIs('offers') => 'offers',
+        request()->routeIs('community') => 'community',
+        request()->routeIs('more', 'category') => 'more',
+        default => '',
+    };
+@endphp
+<x-partials.bnav :active="$navActive" />
 @livewireScripts
 <script src="{{ asset('pwa-install.js') }}" defer></script>
 </body>

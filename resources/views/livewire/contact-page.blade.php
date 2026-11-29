@@ -7,7 +7,10 @@
         <svg class="ic"><use href="#i-like"/></svg>
       </div>
       <h2 style="justify-content:center">وصلتنا رسالتك</h2>
-      <p class="body">شكراً يا معلم، هنراجعها ونكلمك في أقرب وقت.</p>
+      <p class="body">شكراً يا معلم، هنراجعها ونكلمك في أقرب وقت. لو الواتساب ماتفتحش لوحده، اضغط الزرار:</p>
+      @if ($waUrl)
+        <a class="abtn solid" style="display:inline-flex;margin-top:10px;background:var(--wa)" href="{{ $waUrl }}" target="_blank" rel="noopener"><svg class="ic" style="width:16px;height:16px"><use href="#i-phone"/></svg>كمّل على واتساب</a><br>
+      @endif
       <a class="abtn solid" style="display:inline-flex;margin-top:12px" href="{{ route('home') }}" wire:navigate>رجوع للرئيسية</a>
     </div>
   @else
@@ -45,7 +48,7 @@
       <button class="btn btn-primary" type="submit" wire:loading.attr="disabled">
         <svg class="ic" style="width:16px;height:16px"><use href="#i-phone"/></svg>ابعت الطلب
       </button>
-      <p class="sub" style="margin-top:8px">الطلب بيوصل لإدارة الموقع، ومش بيظهر للناس على الموقع على طول.</p>
+      <p class="sub" style="margin-top:8px">الطلب بيتسجل عندنا وبيتفتح لك واتساب برسالة جاهزة تبعتها لإدارة الموقع.</p>
     </form>
   @endif
 </div>

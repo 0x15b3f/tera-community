@@ -79,5 +79,4 @@
       <div><h3>اعرف أكتر عن {{ setting('site.name', 'تيره') }}</h3><p>تاريخ القرية، إنجازاتها، وصفحة وفاء لشهدائها</p></div>
     </a>
 
-    <x-partials.bnav active="home" />
 </div>

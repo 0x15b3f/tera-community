@@ -19,5 +19,4 @@
     @endforelse
   </div>
 
-  <x-partials.bnav active="more" />
 </div>

@@ -21,5 +21,4 @@
     <a class="abtn solid" style="padding:10px 22px;font-size:12.5px" href="{{ route('contact', ['type' => 'ad']) }}" wire:navigate><svg class="ic"><use href="#i-phone"/></svg>كلمنا نضيف إعلانك</a>
   </div>
 
-  <x-partials.bnav active="offers" />
 </div>
