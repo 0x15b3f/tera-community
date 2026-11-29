@@ -21,11 +21,18 @@ class PublicPagesTest extends TestCase
     {
         $routes = ['/', '/search', '/nearby', '/offers', '/community', '/about',
             '/martyrs', '/teachers', '/drivers', '/more', '/contact',
-            '/eservices', '/mobile', '/attara', '/ads'];
+            '/eservices', '/mobile', '/attara', '/ads', '/facebook'];
 
         foreach ($routes as $route) {
             $this->get($route)->assertOk();
         }
+    }
+
+    public function test_facebook_page_lists_configured_pages(): void
+    {
+        $this->get('/facebook')->assertOk()
+            ->assertSee('TiraOfficial', false)
+            ->assertSee('Akhbar.Tira', false);
     }
 
     public function test_home_shows_categories_and_nearest_places(): void

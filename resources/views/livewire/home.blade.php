@@ -74,6 +74,11 @@
       </div>
     @endif
 
+    <a class="vbanner" href="{{ route('facebook') }}" wire:navigate style="display:flex;margin-bottom:0">
+      <div class="vi"><svg class="ic" style="color:var(--amber)"><use href="#i-news"/></svg></div>
+      <div><h3>أخبار القرية من فيسبوك</h3><p>آخر منشورات صفحات تيره الرسمية، جوه التطبيق</p></div>
+    </a>
+
     <a class="vbanner" href="{{ route('about') }}" wire:navigate style="display:flex">
       <div class="vi"><svg class="ic" style="color:var(--amber)"><use href="#i-landmark"/></svg></div>
       <div><h3>اعرف أكتر عن {{ setting('site.name', 'تيره') }}</h3><p>تاريخ القرية، إنجازاتها، وصفحة وفاء لشهدائها</p></div>

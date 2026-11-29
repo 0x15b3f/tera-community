@@ -21,6 +21,7 @@
     <a href="{{ route('about') }}" wire:navigate><span class="mi t-amber"><svg class="ic"><use href="#i-landmark"/></svg></span>عن القرية</a>
     <a href="{{ route('martyrs') }}" wire:navigate><span class="mi t-red"><svg class="ic"><use href="#i-heart"/></svg></span>شهداء القرية</a>
     <a href="{{ route('community') }}" wire:navigate><span class="mi t-teal"><svg class="ic"><use href="#i-news"/></svg></span>مجتمع القرية</a>
+    <a href="{{ route('facebook') }}" wire:navigate><span class="mi t-blue"><svg class="ic"><use href="#i-news"/></svg></span>أخبار القرية من فيسبوك</a>
     <a href="{{ route('offers') }}" wire:navigate><span class="mi t-green"><svg class="ic"><use href="#i-tag"/></svg></span>العروض</a>
     <a href="{{ route('contact') }}" wire:navigate><span class="mi t-blue"><svg class="ic"><use href="#i-phone"/></svg></span>كلمنا / أضف خدمتك</a>
     <a href="{{ route('search') }}" wire:navigate><span class="mi t-brown"><svg class="ic"><use href="#i-search"/></svg></span>بحث</a>
