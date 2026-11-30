@@ -6,6 +6,7 @@
     @if (session('status'))<div class="flash">{{ session('status') }}</div>@endif
 
     <form class="adminform" wire:submit="saveSettings">
+      <x-partials.form-errors />
       <h2><svg class="ic"><use href="#i-landmark"/></svg>نصوص الصفحة</h2>
       <div class="field">
         <label>مقدمة صفحة «عن القرية»</label>
@@ -19,6 +20,7 @@
     </form>
 
     <form class="adminform" wire:submit="saveItem">
+      <x-partials.form-errors />
       <h2><svg class="ic"><use href="#i-edit"/></svg>{{ $editingId ? 'تعديل عنصر' : 'إضافة عنصر للتاريخ أو الإنجازات' }}</h2>
       <div class="grid2">
         <div class="field">
@@ -93,6 +95,7 @@
     </div>
 
     <form class="adminform" wire:submit="saveStat">
+      <x-partials.form-errors />
       <h2><svg class="ic"><use href="#i-star"/></svg>{{ $statId ? 'تعديل رقم' : 'إضافة رقم للصفحة' }}</h2>
       <div class="grid2">
         <div class="field">

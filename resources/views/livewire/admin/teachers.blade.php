@@ -6,6 +6,7 @@
     @if (session('status'))<div class="flash">{{ session('status') }}</div>@endif
 
     <form class="adminform" wire:submit="save">
+      <x-partials.form-errors />
       <h2><svg class="ic"><use href="#i-cap"/></svg>{{ $editingId ? 'تعديل بيانات' : 'إضافة مدرس / سنتر' }}</h2>
       <div class="grid2">
         <div class="field">

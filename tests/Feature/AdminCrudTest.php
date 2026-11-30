@@ -88,4 +88,20 @@ class AdminCrudTest extends TestCase
 
         $this->assertDatabaseHas('martyrs', ['name' => 'اسم تجريبي']);
     }
+
+    public function test_martyr_long_note_and_free_text_year_save_and_overlong_shows_error(): void
+    {
+        Livewire::test(Martyrs::class)
+            ->set('name', 'اسم تجريبي')
+            ->set('year', '5 أغسطس 2012')
+            ->set('note', str_repeat('ن', 1500))
+            ->call('save')
+            ->assertHasNoErrors();
+
+        Livewire::test(Martyrs::class)
+            ->set('name', 'اسم تاني')
+            ->set('note', str_repeat('ن', 3500))
+            ->call('save')
+            ->assertHasErrors(['note']);
+    }
 }

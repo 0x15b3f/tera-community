@@ -6,6 +6,7 @@
     @if (session('status'))<div class="flash">{{ session('status') }}</div>@endif
 
     <form class="adminform" wire:submit="save">
+      <x-partials.form-errors />
       <h2><svg class="ic"><use href="#i-heart"/></svg>{{ $editingId ? 'تعديل بيانات شهيد' : 'إضافة شهيد' }}</h2>
       <div class="grid2">
         <div class="field">
@@ -16,12 +17,14 @@
         <div class="field">
           <label>الجهة / السلاح</label>
           <input type="text" wire:model="affiliation" placeholder="قوات مسلحة / شرطة / مدني">
+          @error('affiliation')<div class="err">{{ $message }}</div>@enderror
         </div>
       </div>
       <div class="grid2">
         <div class="field">
           <label>السنة</label>
           <input type="text" wire:model="year" placeholder="٢٠١٥">
+          @error('year')<div class="err">{{ $message }}</div>@enderror
         </div>
         <div class="field">
           <label>الترتيب</label>
@@ -30,7 +33,8 @@
       </div>
       <div class="field">
         <label>ملاحظة (اختياري)</label>
-        <textarea wire:model="note"></textarea>
+        <textarea wire:model="note" rows="4"></textarea>
+        @error('note')<div class="err">{{ $message }}</div>@enderror
       </div>
       <div class="rowbtns">
         <button class="btn btn-primary" type="submit">حفظ</button>

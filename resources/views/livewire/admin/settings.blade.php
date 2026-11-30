@@ -6,6 +6,7 @@
     @if (session('status'))<div class="flash">{{ session('status') }}</div>@endif
 
     <form class="adminform" wire:submit="save">
+      <x-partials.form-errors />
       <h2><svg class="ic"><use href="#i-gear"/></svg>بيانات الموقع</h2>
       <div class="grid2">
         <div class="field">
@@ -55,6 +56,7 @@
     </form>
 
     <form class="adminform" wire:submit="saveAccount">
+      <x-partials.form-errors />
       <h2><svg class="ic"><use href="#i-users"/></svg>حساب الأدمن</h2>
       <div class="grid2">
         <div class="field">

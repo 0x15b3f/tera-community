@@ -18,6 +18,7 @@
 
       @if ($showForm)
         <form class="adminform" style="margin:0 0 14px" wire:submit="save">
+      <x-partials.form-errors />
           <h2><svg class="ic"><use href="#i-{{ $editingId ? 'edit' : 'plus' }}"/></svg>{{ $editingId ? 'تعديل مكان' : 'مكان جديد' }}</h2>
 
           <div class="grid2">

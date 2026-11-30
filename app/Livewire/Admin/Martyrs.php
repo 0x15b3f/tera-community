@@ -42,10 +42,18 @@ class Martyrs extends Component
         $data = $this->validate([
             'name' => ['required', 'string', 'min:2', 'max:120'],
             'affiliation' => ['nullable', 'string', 'max:80'],
-            'year' => ['nullable', 'string', 'max:20'],
-            'note' => ['nullable', 'string', 'max:500'],
+            'year' => ['nullable', 'string', 'max:40'],
+            'note' => ['nullable', 'string', 'max:3000'],
             'sortOrder' => ['nullable', 'integer', 'min:0'],
-        ], ['name.required' => 'اسم الشهيد مطلوب.']);
+        ], [
+            'name.required' => 'اسم الشهيد مطلوب.',
+            'name.min' => 'الاسم لازم يكون حرفين على الأقل.',
+            'name.max' => 'الاسم طويل (أقصى حد 120 حرف).',
+            'affiliation.max' => 'الجهة / السلاح طويلة (أقصى حد 80 حرف).',
+            'year.max' => 'السنة طويلة (أقصى حد 40 حرف). اكتب السنة بس زي ٢٠١٢.',
+            'note.max' => 'الملاحظة طويلة (أقصى حد 3000 حرف). اختصرها.',
+            'sortOrder.integer' => 'الترتيب لازم يكون رقم.',
+        ]);
 
         $values = [
             'name' => $data['name'],
