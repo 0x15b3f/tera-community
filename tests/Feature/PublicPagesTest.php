@@ -82,4 +82,22 @@ class PublicPagesTest extends TestCase
 
         $this->get('/p/'.$place->slug)->assertNotFound();
     }
+
+    public function test_places_without_coordinates_do_not_break_public_pages(): void
+    {
+        Place::query()->update(['lat' => null, 'lng' => null]);
+        Teacher::query()->update(['lat' => null, 'lng' => null]);
+        $place = Place::firstOrFail();
+
+        foreach (['/', '/nearby', '/search?q=a', '/p/'.$place->slug] as $url) {
+            $this->get($url)->assertOk();
+        }
+        $this->get('/p/'.$place->slug)->assertDontSee('google.com/maps');
+        $this->get('/nearby')->assertDontSee('google.com/maps');
+        $t = Teacher::first();
+        if ($t) {
+            $this->get('/t/'.$t->slug)->assertOk()->assertDontSee('google.com/maps');
+        }
+        \Livewire\Livewire::test(\App\Livewire\NearbyPage::class)->call('useLocation', 31.09, 31.24)->assertSee($place->name);
+    }
 }

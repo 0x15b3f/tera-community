@@ -75,7 +75,7 @@
           </div>
 
           <div class="field">
-            <label>الموقع من لينك جوجل ماب</label>
+            <label>الموقع من لينك جوجل ماب (اختياري)</label>
             <input type="text" wire:model="mapsLink" wire:change="applyMapsLink" dir="ltr" placeholder="الصق لينك جوجل ماب أو 31.09, 31.24">
             <button type="button" class="btn" wire:click="applyMapsLink" style="margin-top:6px">استخراج الإحداثيات</button>
             @if ($mapsMessage)<div class="{{ $mapsOk ? '' : 'err' }}" style="font-size:12px;margin-top:4px;{{ $mapsOk ? 'color:#1F7A4D;font-weight:700' : '' }}">{{ $mapsMessage }}</div>@endif

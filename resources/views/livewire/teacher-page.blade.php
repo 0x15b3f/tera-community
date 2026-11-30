@@ -21,7 +21,9 @@
   <div class="big-actions">
     <a class="ba call" href="{{ tel_link($teacher->phone) }}"><svg class="ic"><use href="#i-phone"/></svg>اتصال</a>
     <a class="ba wapp" href="{{ wa_link($teacher->whatsapp ?? $teacher->phone) }}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>واتساب</a>
+    @if(filled($teacher->lat) && filled($teacher->lng))
     <a class="ba dir" href="{{ maps_link($teacher->lat, $teacher->lng, $teacher->name) }}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-nav"/></svg>اتجاهات</a>
+    @endif
   </div>
 
   @if ($teacher->tags->isNotEmpty())

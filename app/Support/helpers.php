@@ -78,13 +78,12 @@ if (! function_exists('maps_link')) {
      */
     function maps_link(float|string|null $lat, float|string|null $lng, ?string $label = null): string
     {
-        if ($lat === null || $lng === null) {
-            return '#';
+        // Only ever point at saved coordinates, never a search by name.
+        if ($lat === null || $lng === null || $lat === '' || $lng === '') {
+            return '';
         }
 
-        $query = $label ? urlencode($label).'@'.$lat.','.$lng : $lat.','.$lng;
-
-        return 'https://www.google.com/maps/search/?api=1&query='.$query;
+        return 'https://www.google.com/maps/search/?api=1&query='.$lat.','.$lng;
     }
 }
 

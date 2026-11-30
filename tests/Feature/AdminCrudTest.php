@@ -113,4 +113,17 @@ class AdminCrudTest extends TestCase
         $c->assertSet('form.lat', '31.090873')->assertSet('form.lng', '31.246981');
         $c->set('mapsLink', 'كلام')->call('applyMapsLink')->assertSet('mapsOk', false);
     }
+
+    public function test_place_location_is_optional_but_must_be_a_pair(): void
+    {
+        $category = Category::where('slug', 'restaurants')->firstOrFail();
+        $c = Livewire::test(Places::class)->call('create')->assertSet('form.lat', '')
+            ->set('form.name', 'مكان بدون نقطة')->set('form.category_id', $category->id)
+            ->set('form.phone', '01000000000')->set('form.lat', '31.1');
+        $c->call('save')->assertHasErrors(['form.lng']);
+        $c->set('form.lat', '')->call('save')->assertHasNoErrors();
+        $p = \App\Models\Place::where('name', 'مكان بدون نقطة')->firstOrFail();
+        $this->assertNull($p->lat);
+        $this->assertNull($p->lng);
+    }
 }

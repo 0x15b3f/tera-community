@@ -28,6 +28,7 @@
     <div class="me" style="top:47%;right:39%"></div>
 
     @foreach ($top as $i => $place)
+      @continue(blank($place->lat) || blank($place->lng))
       @php
         $dx = $place->lng ? ($place->lng - $centerLng) : 0;
         $dy = $place->lat ? ($place->lat - $centerLat) : 0;

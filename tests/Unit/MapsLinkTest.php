@@ -22,6 +22,7 @@ class MapsLinkTest extends TestCase
         ] as $in) {
             $this->assertSame($e, MapsLink::parse($in), $in);
         }
+        $this->assertSame($e, MapsLink::parse('https://www.google.com/maps/search/%D8%AC%D9%88+%D8%A7%D8%B3%D8%A8%D8%B1%D9%8A%D8%B3%D9%88@31.090873,31.246981%E2%80%AD/@31.0388288,31.3884665,14z?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D'));
         $this->assertNull(MapsLink::parse('مفيش هنا حاجة'));
         $this->assertNull(MapsLink::parse('99.5, 200.5'));
     }

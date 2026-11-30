@@ -90,8 +90,6 @@ class Places extends Component
     public function create(): void
     {
         $this->resetForm();
-        $this->form['lat'] = setting('site.village_lat');
-        $this->form['lng'] = setting('site.village_lng');
         $this->showForm = true;
     }
 
@@ -127,8 +125,8 @@ class Places extends Component
             'form.address' => ['nullable', 'string', 'max:180'],
             'form.phone' => ['nullable', 'string', 'max:20'],
             'form.whatsapp' => ['nullable', 'string', 'max:20'],
-            'form.lat' => ['nullable', 'numeric', 'between:-90,90'],
-            'form.lng' => ['nullable', 'numeric', 'between:-180,180'],
+            'form.lat' => ['nullable', 'required_with:form.lng', 'numeric', 'between:-90,90'],
+            'form.lng' => ['nullable', 'required_with:form.lat', 'numeric', 'between:-180,180'],
             'form.rating' => ['nullable', 'numeric', 'between:0,5'],
             'form.reviews_count' => ['nullable', 'integer', 'min:0'],
             'form.icon' => ['required', 'string', 'max:30'],
@@ -139,9 +137,14 @@ class Places extends Component
         ], [
             'form.name.required' => 'اسم المكان مطلوب.',
             'form.category_id.required' => 'اختار التصنيف.',
+            'form.lat.required_with' => 'لو كتبت خط الطول لازم تكتب خط العرض كمان (أو سيب الاتنين فاضيين).',
+            'form.lng.required_with' => 'لو كتبت خط العرض لازم تكتب خط الطول كمان (أو سيب الاتنين فاضيين).',
         ]);
 
         $values = $data['form'];
+        foreach (['lat', 'lng'] as $k) {
+            $values[$k] = ($values[$k] ?? '') === '' ? null : $values[$k];
+        }
         $values['rating'] = $values['rating'] ?: 0;
         $values['reviews_count'] = $values['reviews_count'] ?: 0;
         $values['sort_order'] = $values['sort_order'] ?: 0;
