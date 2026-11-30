@@ -104,4 +104,13 @@ class AdminCrudTest extends TestCase
             ->call('save')
             ->assertHasErrors(['note']);
     }
+
+    public function test_place_location_from_maps_link(): void
+    {
+        $c = Livewire::test(\App\Livewire\Admin\Places::class)->call('create')
+            ->set('mapsLink', 'https://www.google.com/maps/place/x/@31.090873,31.246981,17z')
+            ->call('applyMapsLink');
+        $c->assertSet('form.lat', '31.090873')->assertSet('form.lng', '31.246981');
+        $c->set('mapsLink', 'كلام')->call('applyMapsLink')->assertSet('mapsOk', false);
+    }
 }

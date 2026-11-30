@@ -4,6 +4,7 @@ namespace App\Livewire\Admin;
 
 use App\Models\Category;
 use App\Models\Place;
+use App\Support\MapsLink;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -21,6 +22,40 @@ class Places extends Component
 
     public string $tagsText = '';
 
+    public string $mapsLink = '';
+
+    public string $mapsMessage = '';
+
+    public bool $mapsOk = false;
+
+    public function applyMapsLink(): void
+    {
+        $this->mapsMessage = '';
+        $this->mapsOk = false;
+        $text = trim($this->mapsLink);
+        if ($text === '') {
+            return;
+        }
+        if (MapsLink::isShort($text)) {
+            $full = MapsLink::expand($text);
+            if (! $full) {
+                $this->mapsMessage = 'اللينك المختصر (maps.app.goo.gl) مقدرتش أفتحه من السيرفر. افتحه في جوجل ماب، وانسخ اللينك الطويل من شريط العنوان أو الإحداثيات، وحطه هنا.';
+
+                return;
+            }
+            $text = $full;
+        }
+        $pair = MapsLink::parse($text);
+        if (! $pair) {
+            $this->mapsMessage = 'مقدرتش أطلع الإحداثيات من اللينك. الصق لينك جوجل ماب كامل أو رقمين بالشكل ده: 31.090873, 31.246981';
+
+            return;
+        }
+        [$this->form['lat'], $this->form['lng']] = $pair;
+        $this->mapsOk = true;
+        $this->mapsMessage = 'تم: خط العرض '.$pair[0].' ، خط الطول '.$pair[1].' (لا تنسى تضغط حفظ).';
+    }
+
     public string $opensAt = '10:00';
 
     public string $closesAt = '23:00';
@@ -36,6 +71,7 @@ class Places extends Component
 
     public function resetForm(): void
     {
+        $this->reset('mapsLink', 'mapsMessage', 'mapsOk');
         $this->editingId = null;
         $this->tagsText = '';
         $this->opensAt = '10:00';
