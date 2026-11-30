@@ -44,7 +44,9 @@
           <h2><svg class="ic"><use href="#i-tag"/></svg>عروض وإعلانات</h2>
           <a href="{{ route('offers') }}" wire:navigate>كل العروض<svg class="ic"><use href="#i-chev"/></svg></a>
         </div>
-        <div class="hscroll">
+        <div class="hscroll" x-data="{ t: null }"
+             x-init="t = setInterval(() => { const e = $el; if (e.scrollWidth <= e.clientWidth + 4) return; const rtl = getComputedStyle(e).direction === 'rtl'; const card = (e.firstElementChild?.offsetWidth || 225) + 10; const atEnd = Math.abs(e.scrollLeft) + e.clientWidth >= e.scrollWidth - 6; atEnd ? e.scrollTo({ left: 0, behavior: 'smooth' }) : e.scrollBy({ left: rtl ? -card : card, behavior: 'smooth' }); }, 4000)"
+             x-on:pointerdown="clearInterval(t)" x-on:touchstart.passive="clearInterval(t)">
           @foreach ($offers as $offer)
             <x-partials.offer-card :offer="$offer" />
           @endforeach

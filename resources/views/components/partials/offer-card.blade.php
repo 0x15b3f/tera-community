@@ -12,6 +12,6 @@
   <p>{{ $offer->description }}</p>
   <div class="meta">
     <span><svg class="ic"><use href="#i-clock"/></svg>{{ $offer->endsLabel() }}</span>
-    <a class="cta" href="{{ $cta }}" style="color:inherit;text-decoration:none">{{ $offer->cta_label }}</a>
+    <a class="cta" href="{{ $cta }}">{{ $offer->cta_label }}</a>
   </div>
 </div>
