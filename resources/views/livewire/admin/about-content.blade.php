@@ -6,7 +6,16 @@
     @if (session('status'))<div class="flash">{{ session('status') }}</div>@endif
 
     <form class="adminform" wire:submit="saveSettings">
-      <x-partials.form-errors />
+      @if ($errors->any())
+        <div class="flash" style="background:#FBE3E3;color:#B03030;border-color:#F3C9C9" role="alert">
+          <b>الحفظ مااتعملش، راجع الآتي:</b>
+          <ul style="margin:6px 18px 0;padding:0">
+            @foreach ($errors->all() as $message)
+              <li>{{ $message }}</li>
+            @endforeach
+          </ul>
+        </div>
+      @endif
       <h2><svg class="ic"><use href="#i-landmark"/></svg>نصوص الصفحة</h2>
       <div class="field">
         <label>مقدمة صفحة «عن القرية»</label>
@@ -20,7 +29,16 @@
     </form>
 
     <form class="adminform" wire:submit="saveItem">
-      <x-partials.form-errors />
+      @if ($errors->any())
+        <div class="flash" style="background:#FBE3E3;color:#B03030;border-color:#F3C9C9" role="alert">
+          <b>الحفظ مااتعملش، راجع الآتي:</b>
+          <ul style="margin:6px 18px 0;padding:0">
+            @foreach ($errors->all() as $message)
+              <li>{{ $message }}</li>
+            @endforeach
+          </ul>
+        </div>
+      @endif
       <h2><svg class="ic"><use href="#i-edit"/></svg>{{ $editingId ? 'تعديل عنصر' : 'إضافة عنصر للتاريخ أو الإنجازات' }}</h2>
       <div class="grid2">
         <div class="field">
@@ -95,7 +113,16 @@
     </div>
 
     <form class="adminform" wire:submit="saveStat">
-      <x-partials.form-errors />
+      @if ($errors->any())
+        <div class="flash" style="background:#FBE3E3;color:#B03030;border-color:#F3C9C9" role="alert">
+          <b>الحفظ مااتعملش، راجع الآتي:</b>
+          <ul style="margin:6px 18px 0;padding:0">
+            @foreach ($errors->all() as $message)
+              <li>{{ $message }}</li>
+            @endforeach
+          </ul>
+        </div>
+      @endif
       <h2><svg class="ic"><use href="#i-star"/></svg>{{ $statId ? 'تعديل رقم' : 'إضافة رقم للصفحة' }}</h2>
       <div class="grid2">
         <div class="field">

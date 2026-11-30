@@ -6,7 +6,16 @@
     @if (session('status'))<div class="flash">{{ session('status') }}</div>@endif
 
     <form class="adminform" wire:submit="save">
-      <x-partials.form-errors />
+      @if ($errors->any())
+        <div class="flash" style="background:#FBE3E3;color:#B03030;border-color:#F3C9C9" role="alert">
+          <b>الحفظ مااتعملش، راجع الآتي:</b>
+          <ul style="margin:6px 18px 0;padding:0">
+            @foreach ($errors->all() as $message)
+              <li>{{ $message }}</li>
+            @endforeach
+          </ul>
+        </div>
+      @endif
       <h2><svg class="ic"><use href="#i-bus"/></svg>{{ $editingId ? 'تعديل سواق' : 'سواق جديد' }}</h2>
       <div class="grid2">
         <div class="field">
