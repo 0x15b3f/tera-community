@@ -6,6 +6,7 @@
       </div>
       <div class="grow"></div>
       <a class="loc-chip" href="{{ route('nearby') }}" wire:navigate><svg class="ic"><use href="#i-pin"/></svg>قرية {{ setting('site.name', 'تيره') }}</a>
+      <button type="button" class="round-btn install-btn" aria-label="ثبّت التطبيق"><svg class="ic"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 19h14"/></svg></button>
       <button type="button" class="round-btn theme-btn" onclick="teraTheme()" aria-label="الوضع الداكن"><svg class="ic"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
       <a class="round-btn" href="{{ route('community') }}" wire:navigate aria-label="أخبار المجتمع"><svg class="ic"><use href="#i-bell"/></svg><span class="dot"></span></a>
     </div>

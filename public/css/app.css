@@ -360,3 +360,6 @@ html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="da
 html[data-theme="dark"] img{opacity:.92}
 html[data-theme="dark"] .hero{background:linear-gradient(135deg,#0F5138,#0A261D)}
 .theme-btn{cursor:pointer;font-family:inherit}
+html:not(.can-install) .install-btn{display:none!important}
+.round-btn.install-btn{cursor:pointer;color:var(--gt)}
+button.round-btn{font-family:inherit}

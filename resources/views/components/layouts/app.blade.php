@@ -95,6 +95,6 @@
 @endphp
 <x-partials.bnav :active="$navActive" />
 @livewireScripts
-<script src="{{ asset('pwa-install.js') }}?v=2" defer></script>
+<script src="{{ asset('pwa-install.js') }}?v=3" defer></script>
 </body>
 </html>
