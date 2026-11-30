@@ -1,4 +1,4 @@
-const CACHE = 'tera-v3';
+const CACHE = 'tera-v4';
 const SHELL = ['/offline.html', '/css/app.css', '/images/logo-icon.svg', '/icons/icon-192.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

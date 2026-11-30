@@ -40,6 +40,25 @@
     @isset($schema)
     <script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
     @endisset
+    <script>
+    (function () {
+        var d = document.documentElement;
+        function pref() { try { return localStorage.getItem('tera-theme'); } catch (e) { return null; } }
+        function apply(t) {
+            if (!t) t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+            d.setAttribute('data-theme', t);
+            var m = document.querySelector('meta[name=theme-color]');
+            if (m) m.setAttribute('content', t === 'dark' ? '#0F1613' : '#0F5138');
+        }
+        apply(pref());
+        window.teraTheme = function () {
+            var t = d.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            try { localStorage.setItem('tera-theme', t); } catch (e) {}
+            apply(t);
+        };
+        document.addEventListener('livewire:navigated', function () { apply(pref()); });
+    })();
+    </script>
     <meta name="author" content="Ismail Mohamed, محمد فوزي">
     <meta name="theme-color" content="#0F5138">
     <link rel="icon" href="{{ asset('images/logo-icon.svg') }}" type="image/svg+xml">

@@ -24,6 +24,7 @@
     <a href="{{ route('facebook') }}" wire:navigate><span class="mi t-blue"><svg class="ic"><use href="#i-news"/></svg></span>أخبار القرية من فيسبوك</a>
     <a href="{{ route('offers') }}" wire:navigate><span class="mi t-green"><svg class="ic"><use href="#i-tag"/></svg></span>العروض</a>
     <a href="{{ route('contact') }}" wire:navigate><span class="mi t-blue"><svg class="ic"><use href="#i-phone"/></svg></span>كلمنا / أضف خدمتك</a>
+    <a href="#" onclick="teraTheme();return false;"><span class="mi t-gray"><svg class="ic"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>الوضع الداكن / الفاتح</a>
     <a href="{{ route('search') }}" wire:navigate><span class="mi t-brown"><svg class="ic"><use href="#i-search"/></svg></span>بحث</a>
   </div>
 
