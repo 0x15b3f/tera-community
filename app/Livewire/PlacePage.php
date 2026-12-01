@@ -68,8 +68,13 @@ class PlacePage extends Component
         $photo = $this->place->photos->first();
         $tagline = $this->place->tagline ?: ($this->place->category?->name ?? 'خدمة');
         // The preview of a place: its own name, its tagline and where it is.
+        // The village is added only when the address doesn't already name it.
+        $where = trim((string) $this->place->address);
+        if ($where !== '' && ! str_contains($where, 'تير')) {
+            $where .= '، تيره';
+        }
         $placeDescription = $tagline
-            .($this->place->address ? ' — '.$this->place->address : ' في قرية تيره (تيرة)')
+            .($where !== '' ? ' — '.$where : ' في قرية تيره (تيرة)')
             .'. الأرقام ومواعيد العمل والموقع على دليل تيره.';
 
         $related = Place::active()
