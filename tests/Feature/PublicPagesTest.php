@@ -86,6 +86,19 @@ class PublicPagesTest extends TestCase
             ->assertSee('شارك');
     }
 
+    public function test_top_bar_share_button_shares_the_app_not_the_place(): void
+    {
+        $place = Place::where('name', 'صيدلية الشفاء')->firstOrFail();
+
+        $this->get('/p/'.$place->slug)
+            ->assertOk()
+            // The top-bar icon shares the app: home URL, and a message that
+            // invites people to install it, while the place keeps its own.
+            ->assertSee('data-share-url="'.route('home').'"', false)
+            ->assertSee('شارك تطبيق', false)
+            ->assertSee('data-share-url="'.route('place', $place->slug).'"', false);
+    }
+
     public function test_place_without_a_number_hides_call_and_whatsapp_but_keeps_share(): void
     {
         $place = Place::firstOrFail();
