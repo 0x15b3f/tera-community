@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use App\Models\Place;
 use App\Models\Teacher;
+use App\Support\SearchTerms;
 use Livewire\Attributes\Url;
 use Livewire\Component;
 
@@ -26,12 +27,20 @@ class Search extends Component
                 $lat,
                 $lng
             );
+
+            // Best match first, then the nearest of equally good matches.
+            $places = Place::rankByMatch($places, $this->q)
+                ->sort(fn (Place $a, Place $b) => [$b->match_score ?? 0, $a->distance ?? PHP_INT_MAX]
+                    <=> [$a->match_score ?? 0, $b->distance ?? PHP_INT_MAX])
+                ->values();
+
             $teachers = Teacher::active()->with('tags')->search($this->q)->get();
         }
 
         return view('livewire.search', [
             'places' => $places,
             'teachers' => $teachers,
+            'topics' => SearchTerms::topics($this->q),
         ])->layout('components.layouts.app', [
             'title' => 'بحث',
             'noindex' => true,

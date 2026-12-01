@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\SearchTerms;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -130,18 +131,53 @@ class Place extends Model
         return 2 * $earth * asin(min(1, sqrt($a)));
     }
 
+    /**
+     * Egyptian-Arabic aware search: "سباك" also finds "سباكة", "دكتور سنان"
+     * also finds the tags حشو/تقويم/خلع, and so on. See App\Support\SearchTerms.
+     */
     public function scopeSearch(Builder $query, ?string $term): Builder
     {
-        if (blank($term)) {
+        $terms = SearchTerms::terms($term);
+
+        if ($terms === []) {
             return $query;
         }
 
-        return $query->where(function (Builder $q) use ($term) {
-            $q->where('name', 'like', "%{$term}%")
-                ->orWhere('tagline', 'like', "%{$term}%")
-                ->orWhere('description', 'like', "%{$term}%")
-                ->orWhereHas('category', fn (Builder $c) => $c->where('name', 'like', "%{$term}%"))
-                ->orWhereHas('tags', fn (Builder $t) => $t->where('name', 'like', "%{$term}%"));
+        return $query->where(function (Builder $q) use ($terms) {
+            foreach ($terms as $term) {
+                $like = '%'.$term.'%';
+
+                $q->orWhereRaw(SearchTerms::sql('places.name').' LIKE ?', [$like])
+                    ->orWhereRaw(SearchTerms::sql('places.tagline').' LIKE ?', [$like])
+                    ->orWhereRaw(SearchTerms::sql('places.description').' LIKE ?', [$like])
+                    ->orWhereHas('category', fn (Builder $c) => $c->whereRaw(SearchTerms::sql('categories.name').' LIKE ?', [$like]))
+                    ->orWhereHas('tags', fn (Builder $t) => $t->whereRaw(SearchTerms::sql('tags.name').' LIKE ?', [$like]));
+            }
+        });
+    }
+
+    /**
+     * Count how many of the searched words each place answers to, so the best
+     * match comes first ("دكتور سنان" puts the dentist above the clinics).
+     */
+    public static function rankByMatch(Collection $places, ?string $query): Collection
+    {
+        $terms = SearchTerms::terms($query);
+
+        if ($terms === []) {
+            return $places;
+        }
+
+        return $places->each(function (Place $place) use ($terms) {
+            $haystack = SearchTerms::normalize(implode(' ', array_filter([
+                $place->name,
+                $place->tagline,
+                $place->description,
+                $place->category?->name,
+                $place->tags->pluck('name')->implode(' '),
+            ])));
+
+            $place->match_score = count(array_filter($terms, fn (string $t) => str_contains($haystack, $t)));
         });
     }
 

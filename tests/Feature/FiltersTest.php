@@ -32,6 +32,38 @@ class FiltersTest extends TestCase
             ->assertSee('أحمد عبد الله');
     }
 
+    public function test_search_understands_egyptian_words(): void
+    {
+        // "سباك" is how people say it; the data says "سباكة".
+        Livewire::test(Search::class)->set('q', 'سباك')
+            ->assertSee('ورشة الحاج رمضان للسباكة');
+
+        // "دكتور سنان" is not written anywhere; the tags are حشو/تقويم/خلع.
+        Livewire::test(Search::class)->set('q', 'دكتور سنان')
+            ->assertSee('عيادة د. كريم فؤاد');
+
+        Livewire::test(Search::class)->set('q', 'بقالة')
+            ->assertSee('بقالة الحاج عبده');
+
+        // With the article, and with the ة/ه spelling people use.
+        Livewire::test(Search::class)->set('q', 'الصيدلية')
+            ->assertSee('صيدلية الشفاء');
+    }
+
+    public function test_search_puts_the_best_match_first(): void
+    {
+        $places = Livewire::test(Search::class)->set('q', 'دكتور سنان')->viewData('places');
+
+        $this->assertSame('عيادة د. كريم فؤاد', $places->first()->name);
+    }
+
+    public function test_search_shows_what_it_understood(): void
+    {
+        Livewire::test(Search::class)->set('q', 'سباك')
+            ->assertSee('بحثنا كمان عن')
+            ->assertSee('سباكة');
+    }
+
     public function test_category_filter_open_now_hides_closed_places(): void
     {
         $category = Category::where('slug', 'restaurants')->firstOrFail();

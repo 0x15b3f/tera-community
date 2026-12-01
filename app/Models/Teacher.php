@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\SearchTerms;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -79,15 +80,21 @@ class Teacher extends Model
 
     public function scopeSearch(Builder $query, ?string $term): Builder
     {
-        if (blank($term)) {
+        $terms = SearchTerms::terms($term);
+
+        if ($terms === []) {
             return $query;
         }
 
-        return $query->where(function (Builder $q) use ($term) {
-            $q->where('name', 'like', "%{$term}%")
-                ->orWhere('subject', 'like', "%{$term}%")
-                ->orWhere('stages', 'like', "%{$term}%")
-                ->orWhereHas('tags', fn (Builder $t) => $t->where('name', 'like', "%{$term}%"));
+        return $query->where(function (Builder $q) use ($terms) {
+            foreach ($terms as $term) {
+                $like = '%'.$term.'%';
+
+                $q->orWhereRaw(SearchTerms::sql('teachers.name').' LIKE ?', [$like])
+                    ->orWhereRaw(SearchTerms::sql('teachers.subject').' LIKE ?', [$like])
+                    ->orWhereRaw(SearchTerms::sql('teachers.stages').' LIKE ?', [$like])
+                    ->orWhereHas('tags', fn (Builder $t) => $t->whereRaw(SearchTerms::sql('tags.name').' LIKE ?', [$like]));
+            }
         });
     }
 

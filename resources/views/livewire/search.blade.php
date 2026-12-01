@@ -6,6 +6,15 @@
     <button class="fchip on" type="submit">ابحث</button>
   </form>
 
+  @if (trim($q) !== '' && count($topics))
+    <div class="fbar" style="padding-top:0;align-items:center">
+      <span class="sub" style="font-size:11.5px;white-space:nowrap">بحثنا كمان عن</span>
+      @foreach ($topics as $topic)
+        <span class="fchip">{{ $topic }}</span>
+      @endforeach
+    </div>
+  @endif
+
   @if (trim($q) === '')
     <x-partials.empty-state text="اكتب اسم مطعم أو دكتور أو مدرس وهتلاقيه هنا." />
   @else
