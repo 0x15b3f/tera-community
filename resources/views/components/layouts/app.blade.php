@@ -8,7 +8,16 @@
     $pageTitle = $fullTitle ?? (($title ?? 'الرئيسية').' — '.$siteName.' (تيرة)');
     $pageDescription = $description ?? (setting('site.tagline', 'دليل خدمات القرية').' — '.setting('site.hero_sub'));
     $pageUrl = $canonical ?? url()->current();
+    // Social previews (WhatsApp and the rest): absolute URLs, and image size
+    // only when we know it. The branded cover is 1200x630; a place photo can
+    // be any shape, so it goes without width/height.
     $pageImage = $ogImage ?? asset('images/og-cover.png');
+    $pageImageIsCover = ! isset($ogImage);
+    $pageImageWidth = $ogImageWidth ?? ($pageImageIsCover ? 1200 : null);
+    $pageImageHeight = $ogImageHeight ?? ($pageImageIsCover ? 630 : null);
+    $pageImageAlt = $ogImageAlt ?? $pageTitle;
+    $socialTitle = $ogTitle ?? $pageTitle;
+    $socialDescription = $ogDescription ?? $pageDescription;
     $pageType = $ogType ?? 'website';
     $pageNoindex = $noindex ?? false;
 @endphp
@@ -21,16 +30,23 @@
     <meta property="og:site_name" content="{{ $siteName }} — دليل خدمات القرية">
     <meta property="og:locale" content="ar_AR">
     <meta property="og:type" content="{{ $pageType }}">
-    <meta property="og:title" content="{{ $pageTitle }}">
-    <meta property="og:description" content="{{ $pageDescription }}">
+    <meta property="og:title" content="{{ $socialTitle }}">
+    <meta property="og:description" content="{{ $socialDescription }}">
     <meta property="og:url" content="{{ $pageUrl }}">
     <meta property="og:image" content="{{ $pageImage }}">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="{{ $pageImageAlt }}">
+    @if ($pageImageWidth && $pageImageHeight)
+    <meta property="og:image:width" content="{{ $pageImageWidth }}">
+    <meta property="og:image:height" content="{{ $pageImageHeight }}">
+    @endif
+    @if ($pageImageIsCover)
+    <meta property="og:image:type" content="image/png">
+    @endif
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ $pageTitle }}">
-    <meta name="twitter:description" content="{{ $pageDescription }}">
+    <meta name="twitter:title" content="{{ $socialTitle }}">
+    <meta name="twitter:description" content="{{ $socialDescription }}">
     <meta name="twitter:image" content="{{ $pageImage }}">
+    <meta name="twitter:image:alt" content="{{ $pageImageAlt }}">
     @if (config('tera.google_verification'))
     <meta name="google-site-verification" content="{{ config('tera.google_verification') }}">
     @endif

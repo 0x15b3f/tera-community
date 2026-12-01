@@ -65,6 +65,13 @@ class PlacePage extends Component
             ? (int) round(Place::haversine($lat, $lng, $this->place->lat, $this->place->lng))
             : null;
 
+        $photo = $this->place->photos->first();
+        $tagline = $this->place->tagline ?: ($this->place->category?->name ?? 'خدمة');
+        // The preview of a place: its own name, its tagline and where it is.
+        $placeDescription = $tagline
+            .($this->place->address ? ' — '.$this->place->address : ' في قرية تيره (تيرة)')
+            .'. الأرقام ومواعيد العمل والموقع على دليل تيره.';
+
         $related = Place::active()
             ->where('category_id', $this->place->category_id)
             ->whereKeyNot($this->place->id)
@@ -79,7 +86,11 @@ class PlacePage extends Component
             'related' => Place::withDistance($related, $lat, $lng),
         ])->layout('components.layouts.app', [
             'title' => $this->place->name,
-            'description' => $this->place->name.' — '.($this->place->tagline ?: ($this->place->category?->name ?? 'خدمة')).' في قرية تيره (تيرة). '.($this->place->address ? 'العنوان: '.$this->place->address.'. ' : '').'الأرقام ومواعيد العمل والموقع على الخريطة.',
+            'description' => $this->place->name.' — '.$tagline.' في قرية تيره (تيرة). '.($this->place->address ? 'العنوان: '.$this->place->address.'. ' : '').'الأرقام ومواعيد العمل والموقع على الخريطة.',
+            'ogTitle' => $this->place->name,
+            'ogDescription' => $placeDescription,
+            'ogImage' => $photo?->url(),
+            'ogImageAlt' => $this->place->name.' — '.$tagline.' في تيره',
             'canonical' => route('place', $this->place->slug),
             'noindex' => ! config('tera.index_directory'),
             'ogType' => 'place',
