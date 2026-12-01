@@ -99,6 +99,39 @@ class PublicPagesTest extends TestCase
             ->assertSee('data-share-url="'.route('place', $place->slug).'"', false);
     }
 
+    public function test_share_text_carries_the_name_the_tagline_and_the_address(): void
+    {
+        $place = Place::where('name', 'صيدلية الشفاء')->firstOrFail();
+
+        $this->get('/p/'.$place->slug)
+            ->assertOk()
+            // One line: name — tagline, then the place on its own line with a
+            // pin, then the link last so the preview card sits under it.
+            ->assertSee('data-share-text="'.$place->name.' — ', false)
+            ->assertSee('📍 '.$place->address, false)
+            ->assertSee('href="https://wa.me/?text=', false);
+    }
+
+    public function test_share_text_adds_the_village_when_the_address_has_none(): void
+    {
+        $place = Place::where('name', 'صيدلية الشفاء')->firstOrFail();
+        $place->update(['address' => 'شارع السوق']);
+
+        $this->get('/p/'.$place->slug)
+            ->assertOk()
+            ->assertSee('📍 شارع السوق، تيره', false);
+    }
+
+    public function test_share_text_has_no_address_line_when_there_is_no_address(): void
+    {
+        $place = Place::where('name', 'صيدلية الشفاء')->firstOrFail();
+        $place->update(['address' => null]);
+
+        $this->get('/p/'.$place->slug)
+            ->assertOk()
+            ->assertDontSee('📍', false);
+    }
+
     public function test_place_without_a_number_hides_call_and_whatsapp_but_keeps_share(): void
     {
         $place = Place::firstOrFail();

@@ -21,7 +21,17 @@
   @php
     $waPhone = $place->whatsapp ?: $place->phone;
     $waText = 'السلام عليكم، جاي من دليل تيره بخصوص '.$place->name;
-    $shareText = $place->name.' — '.($place->tagline ?: ($place->category?->name ?? 'خدمة')).' في دليل تيره';
+    $shareTagline = $place->tagline ?: ($place->category?->name ?? 'خدمة');
+    // What goes into WhatsApp: name, what it does, then where it is on its own
+    // line, then the link last so the preview card renders under it.
+    $shareText = $place->name.' — '.$shareTagline.' في دليل تيره';
+    $shareWhere = trim((string) $place->address);
+    if ($shareWhere !== '' && ! str_contains($shareWhere, 'تير')) {
+        $shareWhere .= '، تيره';
+    }
+    if ($shareWhere !== '') {
+        $shareText .= "\n📍 ".$shareWhere;
+    }
     $shareUrl = route('place', $place->slug);
     $waShare = 'https://wa.me/?text='.rawurlencode($shareText."\n".$shareUrl);
   @endphp
