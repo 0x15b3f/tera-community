@@ -9,6 +9,18 @@
       </a>
     @endif
 
+    @if ($pendingPlaces > 0)
+      <a class="flash" href="{{ route('admin.places') }}" wire:navigate style="display:block;background:#FFF6E0;border-color:#F3DFAE;color:#8A5B12">
+        عندك {{ ar_num($pendingPlaces) }} مكان مستني موافقة من أصحاب المحلات. اضغط تشوفهم.
+      </a>
+    @endif
+
+    @if ($openReports > 0)
+      <a class="flash" href="{{ route('admin.reports') }}" wire:navigate style="display:block;background:#FBE9E9;border-color:#F3C9C9;color:#8A2020">
+        عندك {{ ar_num($openReports) }} تبليغ عن أماكن (رقم غلط أو مكان اتقفل). اضغط تشوفهم.
+      </a>
+    @endif
+
     <div class="astats">
       <div class="astat"><div class="ai t-green"><svg class="ic"><use href="#i-pin"/></svg></div><div><b>{{ ar_num($placesCount) }}</b><span>مكان وخدمة مسجلة</span></div></div>
       <div class="astat"><div class="ai t-amber"><svg class="ic"><use href="#i-tag"/></svg></div><div><b>{{ ar_num($offersCount) }}</b><span>عروض نشطة دلوقتي</span></div></div>
@@ -31,7 +43,7 @@
               <td><div class="tcell"><span class="tt {{ $place->theme }}"><svg class="ic"><use href="#{{ $place->icon }}"/></svg></span>{{ $place->name }}</div></td>
               <td>{{ $place->category?->name ?? '—' }}</td>
               <td>{{ ar_num($place->phone) }}</td>
-              <td><span class="pill {{ $place->is_active ? 'on' : 'off' }}">{{ $place->is_active ? 'ظاهر' : 'مخفي' }}</span></td>
+              <td><span class="pill {{ $place->isPending() ? 'new' : ($place->is_active ? 'on' : 'off') }}">{{ $place->reviewLabel() }}</span></td>
               <td>{{ $place->updated_at?->locale('ar')->diffForHumans() }}</td>
               <td>
                 <div class="rowact">

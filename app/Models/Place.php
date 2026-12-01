@@ -19,6 +19,7 @@ class Place extends Model
         'category_id', 'name', 'slug', 'tagline', 'description', 'address',
         'phone', 'whatsapp', 'lat', 'lng', 'rating', 'reviews_count',
         'icon', 'theme', 'is_featured', 'is_active', 'sort_order',
+        'status', 'submitter_name', 'submitter_phone', 'submitted_at',
     ];
 
     protected $casts = [
@@ -29,7 +30,14 @@ class Place extends Model
         'is_featured' => 'boolean',
         'is_active' => 'boolean',
         'sort_order' => 'integer',
+        'submitted_at' => 'datetime',
     ];
+
+    public const STATUS_APPROVED = 'approved';
+
+    public const STATUS_PENDING = 'pending';
+
+    public const STATUS_REJECTED = 'rejected';
 
     public function category(): BelongsTo
     {
@@ -56,9 +64,36 @@ class Place extends Model
         return $this->morphMany(Photo::class, 'photoable')->orderBy('sort_order');
     }
 
+    /**
+     * Only what the public may see: approved by an admin and switched on.
+     */
     public function scopeActive(Builder $query): Builder
     {
-        return $query->where('is_active', true);
+        return $query->where('is_active', true)->where('status', self::STATUS_APPROVED);
+    }
+
+    public function scopePending(Builder $query): Builder
+    {
+        return $query->where('status', self::STATUS_PENDING);
+    }
+
+    public function reports(): HasMany
+    {
+        return $this->hasMany(PlaceReport::class);
+    }
+
+    public function isPending(): bool
+    {
+        return $this->status === self::STATUS_PENDING;
+    }
+
+    public function reviewLabel(): string
+    {
+        return match ($this->status) {
+            self::STATUS_PENDING => 'قيد المراجعة',
+            self::STATUS_REJECTED => 'مرفوض',
+            default => $this->is_active ? 'ظاهر' : 'مخفي',
+        };
     }
 
     public function scopeFeatured(Builder $query): Builder

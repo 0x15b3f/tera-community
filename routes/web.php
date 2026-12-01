@@ -10,9 +10,11 @@ use App\Livewire\Admin\Messages;
 use App\Livewire\Admin\Offers;
 use App\Livewire\Admin\Places;
 use App\Livewire\Admin\Posts;
+use App\Livewire\Admin\Reports;
 use App\Livewire\Admin\Settings;
 use App\Livewire\Admin\Teachers;
 use App\Livewire\AboutPage;
+use App\Livewire\AddPlace;
 use App\Livewire\CategoryPage;
 use App\Livewire\CommunityPage;
 use App\Livewire\ContactPage;
@@ -46,6 +48,7 @@ Route::get('/martyrs', MartyrsPage::class)->name('martyrs');
 Route::get('/teachers', TeachersPage::class)->name('teachers');
 Route::get('/drivers', DriversPage::class)->name('drivers');
 Route::get('/contact', ContactPage::class)->name('contact');
+Route::get('/add-place', AddPlace::class)->name('add-place');
 
 Route::get('/c/{category}', CategoryPage::class)->name('category');
 Route::get('/p/{place}', PlacePage::class)->name('place');
@@ -125,5 +128,6 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/drivers', Drivers::class)->name('drivers');
     Route::get('/about', AboutContent::class)->name('about');
     Route::get('/messages', Messages::class)->name('messages');
+    Route::get('/reports', Reports::class)->name('reports');
     Route::get('/settings', Settings::class)->name('settings');
 });

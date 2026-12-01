@@ -10,6 +10,7 @@
         ['admin.about', 'i-landmark', 'صفحة عن القرية'],
         ['admin.martyrs', 'i-heart', 'شهداء القرية'],
         ['admin.messages', 'i-comment', 'طلبات ورسايل'],
+        ['admin.reports', 'i-bell', 'تبليغات الأماكن'],
         ['admin.settings', 'i-gear', 'الإعدادات'],
     ];
 @endphp

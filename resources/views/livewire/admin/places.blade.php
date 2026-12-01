@@ -7,6 +7,12 @@
       <div class="flash">{{ session('status') }}</div>
     @endif
 
+    @if ($pendingCount > 0)
+      <div class="flash" style="background:#FFF6E0;border-color:#F3DFAE;color:#8A5B12">
+        عندك {{ ar_num($pendingCount) }} مكان مستني موافقة (معلّمين «قيد المراجعة» تحت). راجعهم ووافق أو ارفض.
+      </div>
+    @endif
+
     <div class="apanel">
       <div class="ph">
         <div class="asearch" style="display:flex;align-items:center;gap:8px;background:#FCFBF7;border:1px solid var(--line);border-radius:11px;padding:8px 12px">
@@ -166,10 +172,19 @@
               <td><div class="tcell"><span class="tt {{ $place->theme }}"><svg class="ic"><use href="#{{ $place->icon }}"/></svg></span>{{ $place->name }}</div></td>
               <td>{{ $place->category?->name ?? '—' }}</td>
               <td>{{ ar_num($place->phone) }}</td>
-              <td><span class="pill {{ $place->is_active ? 'on' : 'off' }}">{{ $place->is_active ? 'ظاهر' : 'مخفي' }}</span></td>
+              <td>
+                <span class="pill {{ $place->isPending() ? 'new' : ($place->is_active ? 'on' : 'off') }}">{{ $place->reviewLabel() }}</span>
+                @if ($place->isPending() && $place->submitter_name)
+                  <div class="sub" style="font-size:10.5px;margin-top:3px">{{ $place->submitter_name }} · {{ ar_num($place->submitter_phone) }}</div>
+                @endif
+              </td>
               <td>{{ $place->updated_at?->locale('ar')->diffForHumans() }}</td>
               <td>
                 <div class="rowact">
+                  @if ($place->isPending())
+                    <button wire:click="approve({{ $place->id }})" title="موافقة ونشر" style="color:#1F7A4D;border-color:#CBEEDB"><svg class="ic"><use href="#i-like"/></svg></button>
+                    <button wire:click="reject({{ $place->id }})" title="رفض" style="color:#B03030;border-color:#F3C9C9"><svg class="ic"><use href="#i-trash"/></svg></button>
+                  @endif
                   <button wire:click="edit({{ $place->id }})" title="تعديل"><svg class="ic"><use href="#i-edit"/></svg></button>
                   <button wire:click="toggle({{ $place->id }})" title="إظهار/إخفاء"><svg class="ic"><use href="#i-eye"/></svg></button>
                   <button wire:click="delete({{ $place->id }})" wire:confirm="متأكد إنك عايز تحذف {{ $place->name }}؟" title="حذف"><svg class="ic"><use href="#i-trash"/></svg></button>

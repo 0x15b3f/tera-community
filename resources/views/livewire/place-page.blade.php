@@ -43,6 +43,39 @@
     </button>
   </div>
 
+  <div class="repbar">
+    @if ($reportSent)
+      <span class="repdone"><svg class="ic"><use href="#i-like"/></svg>شكرًا، وصلنا التبليغ وهنراجعه.</span>
+    @else
+      <button type="button" class="replink" wire:click="$set('showReport', true)">
+        <svg class="ic"><use href="#i-bell"/></svg>الرقم غلط أو المكان اتقفل؟ قولنا
+      </button>
+    @endif
+  </div>
+
+  @if ($showReport && ! $reportSent)
+    <div class="card">
+      <h2><svg class="ic"><use href="#i-bell"/></svg>تبليغ عن المكان</h2>
+      <div class="fbar" style="padding:6px 0 2px;flex-wrap:wrap">
+        @foreach (\App\Models\PlaceReport::REASONS as $key => $label)
+          <button type="button" class="fchip {{ $reportReason === $key ? 'on' : '' }}" wire:click="setReason('{{ $key }}')">{{ $label }}</button>
+        @endforeach
+      </div>
+      @error('reportReason') <div class="err">{{ $message }}</div> @enderror
+
+      <div class="field" style="margin-top:8px">
+        <label for="repnote">تفاصيل (اختياري)</label>
+        <textarea id="repnote" wire:model="reportNote" placeholder="مثال: الرقم بيسجل مقفول، أو المحل اتقفل خلاص"></textarea>
+        @error('reportNote') <div class="err">{{ $message }}</div> @enderror
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn btn-primary" wire:click="submitReport"><svg class="ic" style="width:15px;height:15px"><use href="#i-bell"/></svg>ابعت التبليغ</button>
+        <button type="button" class="btn" wire:click="$set('showReport', false)">إلغاء</button>
+      </div>
+    </div>
+  @endif
+
   <div class="card">
     <h2><svg class="ic"><use href="#i-clock"/></svg>مواعيد العمل</h2>
     <table class="sched">

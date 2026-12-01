@@ -3,17 +3,57 @@
 namespace App\Livewire;
 
 use App\Models\Place;
+use App\Models\PlaceReport;
 use Livewire\Component;
 
 class PlacePage extends Component
 {
     public Place $place;
 
+    public bool $showReport = false;
+
+    public string $reportReason = '';
+
+    public string $reportNote = '';
+
+    public bool $reportSent = false;
+
     public function mount(Place $place): void
     {
         abort_unless($place->is_active, 404);
 
         $this->place = $place->load(['category', 'hours', 'tags', 'photos', 'offers']);
+    }
+
+    public function setReason(string $reason): void
+    {
+        if (array_key_exists($reason, PlaceReport::REASONS)) {
+            $this->reportReason = $reason;
+        }
+    }
+
+    /**
+     * "الرقم غلط أو المكان اتقفل" — stored for the admin to review.
+     */
+    public function submitReport(): void
+    {
+        $data = $this->validate([
+            'reportReason' => ['required', 'in:'.implode(',', array_keys(PlaceReport::REASONS))],
+            'reportNote' => ['nullable', 'string', 'max:300'],
+        ], [
+            'reportReason.required' => 'اختار نوع المشكلة الأول.',
+            'reportReason.in' => 'اختار نوع المشكلة من اللي تحت.',
+            'reportNote.max' => 'الكلام طويل، اختصره شوية.',
+        ]);
+
+        $this->place->reports()->create([
+            'reason' => $data['reportReason'],
+            'note' => ($data['reportNote'] ?? '') ?: null,
+            'reporter_ip' => request()->ip(),
+        ]);
+
+        $this->reset('reportReason', 'reportNote', 'showReport');
+        $this->reportSent = true;
     }
 
     public function render()

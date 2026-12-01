@@ -6,6 +6,7 @@ use App\Models\Message;
 use App\Models\Offer;
 use App\Models\PageView;
 use App\Models\Place;
+use App\Models\PlaceReport;
 use App\Models\Post;
 use App\Models\Teacher;
 use Livewire\Component;
@@ -21,6 +22,8 @@ class Dashboard extends Component
             'teachersCount' => Teacher::count(),
             'viewsToday' => PageView::whereDate('created_at', today())->count(),
             'newMessages' => Message::new()->count(),
+            'pendingPlaces' => Place::pending()->count(),
+            'openReports' => PlaceReport::whereNull('handled_at')->count(),
             'latestPlaces' => Place::with('category')->latest('updated_at')->take(8)->get(),
         ])->layout('components.layouts.admin', ['title' => 'لوحة التحكم']);
     }

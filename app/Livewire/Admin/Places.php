@@ -182,6 +182,27 @@ class Places extends Component
         session()->flash('status', 'تم حفظ المكان.');
     }
 
+    /**
+     * Owner-submitted places wait here until an admin approves them.
+     */
+    public function approve(int $id): void
+    {
+        Place::findOrFail($id)->update([
+            'status' => Place::STATUS_APPROVED,
+            'is_active' => true,
+        ]);
+        session()->flash('status', 'تمت الموافقة، والمكان بقى ظاهر على الموقع.');
+    }
+
+    public function reject(int $id): void
+    {
+        Place::findOrFail($id)->update([
+            'status' => Place::STATUS_REJECTED,
+            'is_active' => false,
+        ]);
+        session()->flash('status', 'تم رفض المكان، ومش هيظهر على الموقع.');
+    }
+
     public function toggle(int $id): void
     {
         $place = Place::findOrFail($id);
@@ -204,11 +225,13 @@ class Places extends Component
         return view('livewire.admin.places', [
             'places' => Place::with(['category', 'hours'])
                 ->when($this->search, fn ($q) => $q->search($this->search))
+                ->orderByRaw("CASE WHEN status = 'pending' THEN 0 ELSE 1 END")
                 ->orderByDesc('updated_at')
                 ->paginate(12),
             'categories' => Category::ordered()->get(),
             'icons' => ['i-pin', 'i-fork', 'i-cup', 'i-steth', 'i-pharma', 'i-cap', 'i-school', 'i-cart', 'i-meat', 'i-bus', 'i-wrench', 'i-wifi', 'i-mobile', 'i-leaf', 'i-mega', 'i-home', 'i-star', 'i-tag', 'i-landmark'],
             'themes' => ['t-green', 't-amber', 't-red', 't-blue', 't-teal', 't-purple', 't-brown', 't-gray', 't-pink'],
+            'pendingCount' => Place::pending()->count(),
         ])->layout('components.layouts.admin', ['title' => 'الأماكن والخدمات']);
     }
 }

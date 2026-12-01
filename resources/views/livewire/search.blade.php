@@ -23,7 +23,7 @@
       @forelse ($places as $place)
         <x-partials.place-card :place="$place" />
       @empty
-        <p class="sub" style="padding:4px 0 10px">مفيش أماكن بالاسم ده.</p>
+        <p class="sub" style="padding:4px 0 10px">مفيش أماكن بالاسم ده. لو المكان بتاعك مش موجود، <a href="{{ route('add-place') }}" wire:navigate style="color:var(--gt);font-weight:800">ضيفه من هنا</a>.</p>
       @endforelse
     </div>
 

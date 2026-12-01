@@ -368,3 +368,10 @@ button.round-btn{font-family:inherit}
 .big-actions{flex-wrap:wrap}
 .big-actions .ba{min-width:72px}
 .ba.share{background:var(--card);border:1.5px solid var(--g700);color:var(--gt);cursor:pointer;font-family:inherit}
+
+/* "wrong number or closed" report link under the place actions */
+.repbar{display:flex;justify-content:center;padding:10px 16px 0}
+.replink{display:inline-flex;align-items:center;gap:6px;background:none;border:none;padding:0;color:var(--muted);font-family:inherit;font-size:11.5px;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.replink .ic{width:14px;height:14px}
+.repdone{display:inline-flex;align-items:center;gap:6px;color:var(--ok);font-size:12px;font-weight:800}
+.repdone .ic{width:14px;height:14px}
