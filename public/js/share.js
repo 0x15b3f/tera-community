@@ -1,8 +1,12 @@
-/* Share a place: the phone's own share sheet where there is one, WhatsApp
-   otherwise. The button is a real link to a WhatsApp share URL, so sharing
-   still works if this file never loads, is blocked, or the browser has no
-   share sheet; here we only upgrade it. Loaded on every page, and the click
-   is caught at document level so it also works after Livewire navigation. */
+/* Share a place or the app: the phone's own share sheet where there is one,
+   WhatsApp otherwise. The button is a real link, so sharing works even if this
+   file never loads, is blocked, or the browser has no share sheet.
+
+   Every share gets its own short ?s= code. WhatsApp keeps a preview per URL
+   for a long time, so a fresh code makes it fetch the page again and rebuild
+   the card instead of showing an old one. The server already puts a code in
+   the link when the page renders (that is the no-JS path); here we renew it
+   on every tap. */
 (function () {
   function data(el) {
     return {
@@ -10,6 +14,22 @@
       text: el.getAttribute('data-share-text') || '',
       url: el.getAttribute('data-share-url') || location.href
     };
+  }
+
+  function code() {
+    return Math.random().toString(36).slice(2, 7);
+  }
+
+  function freshen(url) {
+    var s = code();
+    if (window.URL) {
+      try {
+        var u = new URL(url, location.href);
+        u.searchParams.set('s', s);
+        return u.toString();
+      } catch (e) {}
+    }
+    return url + (url.indexOf('?') === -1 ? '?' : '&') + 's=' + s;
   }
 
   function waUrl(d) {
@@ -24,23 +44,26 @@
     if (!button) return;
 
     var d = data(button);
+    d.url = freshen(d.url);
+
     var native = window.isSecureContext && typeof navigator.share === 'function';
 
     if (native) {
       event.preventDefault();
       navigator.share({ title: d.title, text: d.text, url: d.url }).catch(function (error) {
         if (error && error.name === 'AbortError') return;
-        window.open(button.getAttribute('href') || waUrl(d), '_blank', 'noopener');
+        window.open(waUrl(d), '_blank', 'noopener');
       });
       return;
     }
 
-    // No share sheet (old browser, or plain http where Web Share is not
-    // available): a link already points at WhatsApp, so let the browser
-    // follow it. Only a button needs the fallback fired by hand.
-    if (button.tagName !== 'A') {
-      event.preventDefault();
-      window.open(waUrl(d), '_blank', 'noopener');
+    if (button.tagName === 'A') {
+      // Follow the link, but with the renewed code.
+      button.setAttribute('href', waUrl(d));
+      return;
     }
+
+    event.preventDefault();
+    window.open(waUrl(d), '_blank', 'noopener');
   });
 })();

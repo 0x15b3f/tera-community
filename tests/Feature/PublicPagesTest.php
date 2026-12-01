@@ -79,7 +79,7 @@ class PublicPagesTest extends TestCase
             ->assertSee($wa, false)
             ->assertSee('?text=', false)
             ->assertSee('data-share', false)
-            ->assertSee('data-share-url="'.route('place', $place->slug).'"', false)
+            ->assertSee('data-share-url="'.route('place', $place->slug).'?s=', false)
             // The share button is a real link to a WhatsApp share URL, so it
             // still works when the share script is missing or blocked.
             ->assertSee('href="https://wa.me/?text=', false)
@@ -94,9 +94,9 @@ class PublicPagesTest extends TestCase
             ->assertOk()
             // The top-bar icon shares the app: home URL, and a message that
             // invites people to install it, while the place keeps its own.
-            ->assertSee('data-share-url="'.route('home').'"', false)
+            ->assertSee('data-share-url="'.route('home').'?s=', false)
             ->assertSee('شارك تطبيق', false)
-            ->assertSee('data-share-url="'.route('place', $place->slug).'"', false);
+            ->assertSee('data-share-url="'.route('place', $place->slug).'?s=', false);
     }
 
     public function test_share_text_carries_the_name_the_tagline_and_the_address(): void
@@ -130,6 +130,30 @@ class PublicPagesTest extends TestCase
         $this->get('/p/'.$place->slug)
             ->assertOk()
             ->assertDontSee('📍', false);
+    }
+
+    public function test_shared_links_get_their_own_code_while_the_canonical_stays_clean(): void
+    {
+        $place = Place::where('name', 'صيدلية الشفاء')->firstOrFail();
+
+        // The page still renders with a code in the query string, the shared
+        // link carries one, and the canonical/og:url stay clean so the preview
+        // metadata describes the real page.
+        $this->get('/p/'.$place->slug.'?s=abc12')
+            ->assertOk()
+            ->assertSee('data-share-url="'.route('place', $place->slug).'?s=', false)
+            ->assertSee('rel="canonical" href="'.route('place', $place->slug).'"', false)
+            ->assertSee('property="og:url" content="'.route('place', $place->slug).'"', false);
+    }
+
+    public function test_app_share_link_gets_its_own_code_too(): void
+    {
+        $place = Place::where('name', 'صيدلية الشفاء')->firstOrFail();
+
+        $this->get('/p/'.$place->slug)
+            ->assertOk()
+            ->assertSee('data-share-url="'.route('home').'?s=', false)
+            ->assertSee('aria-label="شارك تطبيق', false);
     }
 
     public function test_place_without_a_number_hides_call_and_whatsapp_but_keeps_share(): void

@@ -6,7 +6,10 @@
   // buttons and passes its own data-share-* values.
   $appText = 'دليل '.$siteName.': كل خدمات القرية في مكان واحد. افتح اللينك ونزّل تطبيق '.$siteName.' على موبايلك.';
   $appUrl = route('home');
-  $appShare = 'https://wa.me/?text='.rawurlencode($appText."\n".$appUrl);
+  // A short code per page load, so each share is a URL WhatsApp has not seen
+  // and it fetches a fresh preview instead of the card it cached.
+  $appShareUrl = $appUrl.'?s='.\Illuminate\Support\Str::lower(\Illuminate\Support\Str::random(5));
+  $appShare = 'https://wa.me/?text='.rawurlencode($appText."\n".$appShareUrl);
 @endphp
 <div class="ihead">
   <a class="back" href="{{ url()->previous() }}"><svg class="ic" style="transform:scaleX(-1)"><use href="#i-chev"/></svg></a>
@@ -16,7 +19,7 @@
     <a class="round-btn" href="{{ $appShare }}" target="_blank" rel="noopener" data-share
        data-share-title="{{ $siteName }} — دليل خدمات القرية"
        data-share-text="{{ $appText }}"
-       data-share-url="{{ $appUrl }}"
+       data-share-url="{{ $appShareUrl }}"
        aria-label="شارك تطبيق {{ $siteName }}"><svg class="ic"><use href="#i-share"/></svg></a>
   @elseif ($icon)
     <div class="round-btn"><svg class="ic"><use href="#i-{{ $icon }}"/></svg></div>

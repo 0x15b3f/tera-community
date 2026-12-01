@@ -32,7 +32,9 @@
     if ($shareWhere !== '') {
         $shareText .= "\n📍 ".$shareWhere;
     }
-    $shareUrl = route('place', $place->slug);
+    // A short code per page load: every share is a fresh URL for WhatsApp, so
+    // the preview card is rebuilt instead of the cached one being reused.
+    $shareUrl = route('place', $place->slug).'?s='.\Illuminate\Support\Str::lower(\Illuminate\Support\Str::random(5));
     $waShare = 'https://wa.me/?text='.rawurlencode($shareText."\n".$shareUrl);
   @endphp
 

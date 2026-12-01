@@ -29,6 +29,8 @@ class Home extends Component
             'teachersCount' => Teacher::active()->count(),
         ])->layout('components.layouts.app', [
             'title' => 'الرئيسية',
+            // Shared links carry a ?s= code; the canonical and og:url stay clean.
+            'canonical' => url('/'),
             'fullTitle' => 'تيره (تيرة) — دليل خدمات قرية تيره: مطاعم، صيدليات، عيادات، مدرسين وأخبار',
             'description' => 'موقع قرية تيره (تيرة) الرسمي: دليل خدمات القرية في مكان واحد. مطاعم وكافيهات وصيدليات وعيادات ومدرسين وسناتر ومحلات موبايل ومواصلات وعروض وأخبار أهل تيره، وكل خدمة على الخريطة قريبة منك.',
             // What shows in a WhatsApp/Facebook preview of the site itself.
