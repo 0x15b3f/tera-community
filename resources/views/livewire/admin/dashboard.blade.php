@@ -10,13 +10,13 @@
     @endif
 
     @if ($pendingPlaces > 0)
-      <a class="flash" href="{{ route('admin.places') }}" wire:navigate style="display:block;background:#FFF6E0;border-color:#F3DFAE;color:#8A5B12">
+      <a class="flash warn" href="{{ route('admin.places') }}" wire:navigate style="display:block">
         عندك {{ ar_num($pendingPlaces) }} مكان مستني موافقة من أصحاب المحلات. اضغط تشوفهم.
       </a>
     @endif
 
     @if ($openReports > 0)
-      <a class="flash" href="{{ route('admin.reports') }}" wire:navigate style="display:block;background:#FBE9E9;border-color:#F3C9C9;color:#8A2020">
+      <a class="flash bad" href="{{ route('admin.reports') }}" wire:navigate style="display:block">
         عندك {{ ar_num($openReports) }} تبليغ عن أماكن (رقم غلط أو مكان اتقفل). اضغط تشوفهم.
       </a>
     @endif

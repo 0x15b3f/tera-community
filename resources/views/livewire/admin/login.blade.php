@@ -27,6 +27,12 @@
       دخول
     </button>
 
+    <div style="display:flex;justify-content:center;margin-top:12px">
+      <button type="button" class="themetog" onclick="teraTheme()" title="الوضع الداكن / الفاتح" aria-label="الوضع الداكن أو الفاتح">
+        <svg class="ic"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+
     <p class="hint" style="margin:14px 0 0;text-align:center">
       <a href="{{ route('home') }}" style="color:var(--green);font-weight:800">رجوع للموقع</a>
     </p>

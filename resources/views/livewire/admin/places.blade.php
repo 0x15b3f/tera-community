@@ -8,14 +8,14 @@
     @endif
 
     @if ($pendingCount > 0)
-      <div class="flash" style="background:#FFF6E0;border-color:#F3DFAE;color:#8A5B12">
+      <div class="flash warn">
         عندك {{ ar_num($pendingCount) }} مكان مستني موافقة (معلّمين «قيد المراجعة» تحت). راجعهم ووافق أو ارفض.
       </div>
     @endif
 
     <div class="apanel">
       <div class="ph">
-        <div class="asearch" style="display:flex;align-items:center;gap:8px;background:#FCFBF7;border:1px solid var(--line);border-radius:11px;padding:8px 12px">
+        <div class="asearch" style="display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:8px 12px">
           <svg class="ic" style="width:16px;height:16px;color:var(--muted)"><use href="#i-search"/></svg>
           <input type="search" wire:model.live.debounce.400ms="search" placeholder="ابحث بالاسم أو التصنيف…" style="border:none;background:transparent;outline:none;font-family:inherit;font-size:12.5px;font-weight:700">
         </div>
@@ -25,7 +25,7 @@
       @if ($showForm)
         <form class="adminform" style="margin:0 0 14px" wire:submit="save">
       @if ($errors->any())
-        <div class="flash" style="background:#FBE3E3;color:#B03030;border-color:#F3C9C9" role="alert">
+        <div class="flash bad" role="alert">
           <b>الحفظ مااتعملش، راجع الآتي:</b>
           <ul style="margin:6px 18px 0;padding:0">
             @foreach ($errors->all() as $message)

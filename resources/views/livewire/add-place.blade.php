@@ -20,7 +20,7 @@
       <h2><svg class="ic"><use href="#i-plus"/></svg>بيانات المكان</h2>
 
       @if ($errors->any())
-        <div class="flash" style="background:#FBE3E3;color:#B03030;border-color:#F3C9C9" role="alert">
+        <div class="flash bad" role="alert">
           <b>الطلب مااتبعتش، راجع الآتي:</b>
           <ul style="margin:6px 18px 0;padding:0">
             @foreach ($errors->all() as $message)
