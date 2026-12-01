@@ -5,11 +5,14 @@ namespace App\Livewire\Admin;
 use App\Models\Category;
 use App\Models\Place;
 use App\Support\MapsLink;
+use App\Livewire\Admin\Concerns\RequiresAdmin;
 use Livewire\Component;
 use Livewire\WithPagination;
 
 class Places extends Component
 {
+    use RequiresAdmin;
+
     use WithPagination;
 
     public string $search = '';

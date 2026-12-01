@@ -4,10 +4,13 @@ namespace App\Livewire\Admin;
 
 use App\Models\Offer;
 use App\Models\Place;
+use App\Livewire\Admin\Concerns\RequiresAdmin;
 use Livewire\Component;
 
 class Offers extends Component
 {
+    use RequiresAdmin;
+
     public string $title = '';
 
     public string $description = '';

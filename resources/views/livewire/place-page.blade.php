@@ -72,6 +72,11 @@
 
   @if ($showReport && ! $reportSent)
     <div class="card">
+      {{-- Hidden from people, filled by bots. --}}
+      <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true">
+        <label for="hp-report">Website</label>
+        <input id="hp-report" type="text" wire:model="website" tabindex="-1" autocomplete="off">
+      </div>
       <h2><svg class="ic"><use href="#i-bell"/></svg>تبليغ عن المكان</h2>
       <div class="fbar" style="padding:6px 0 2px;flex-wrap:wrap">
         @foreach (\App\Models\PlaceReport::REASONS as $key => $label)

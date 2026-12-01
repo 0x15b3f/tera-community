@@ -5,10 +5,13 @@ namespace App\Livewire\Admin;
 use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
+use App\Livewire\Admin\Concerns\RequiresAdmin;
 use Livewire\Component;
 
 class Settings extends Component
 {
+    use RequiresAdmin;
+
     public array $values = [];
 
     public string $adminName = '';

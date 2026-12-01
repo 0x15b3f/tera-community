@@ -9,10 +9,13 @@ use App\Models\Place;
 use App\Models\PlaceReport;
 use App\Models\Post;
 use App\Models\Teacher;
+use App\Livewire\Admin\Concerns\RequiresAdmin;
 use Livewire\Component;
 
 class Dashboard extends Component
 {
+    use RequiresAdmin;
+
     public function render()
     {
         return view('livewire.admin.dashboard', [

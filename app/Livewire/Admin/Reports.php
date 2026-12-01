@@ -3,10 +3,13 @@
 namespace App\Livewire\Admin;
 
 use App\Models\PlaceReport;
+use App\Livewire\Admin\Concerns\RequiresAdmin;
 use Livewire\Component;
 
 class Reports extends Component
 {
+    use RequiresAdmin;
+
     public string $filter = 'open';
 
     public function setFilter(string $filter): void

@@ -3,11 +3,14 @@
 namespace App\Livewire\Admin;
 
 use App\Models\Post;
+use App\Livewire\Admin\Concerns\RequiresAdmin;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 
 class Posts extends Component
 {
+    use RequiresAdmin;
+
     use WithFileUploads;
 
     public string $title = '';
@@ -66,11 +69,15 @@ class Posts extends Component
             'source' => ['nullable', 'string', 'max:120'],
             'likes' => ['nullable', 'integer', 'min:0'],
             'comments' => ['nullable', 'integer', 'min:0'],
-            'image' => ['nullable', 'image', 'max:4096'],
+            // Images only, real images (not a renamed script), and a size cap.
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048', 'dimensions:max_width=4000,max_height=4000'],
         ], [
             'title.required' => 'عنوان الخبر مطلوب.',
             'body.required' => 'نص الخبر مطلوب.',
             'image.image' => 'الملف لازم يكون صورة.',
+            'image.mimes' => 'الصورة لازم تكون jpg أو png أو webp.',
+            'image.max' => 'الصورة كبيرة، خليها أقل من ٢ ميجا.',
+            'image.dimensions' => 'أبعاد الصورة كبيرة أوي.',
         ]);
 
         $values = [

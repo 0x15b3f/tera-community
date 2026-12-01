@@ -3,10 +3,13 @@
 namespace App\Livewire\Admin;
 
 use App\Models\Driver;
+use App\Livewire\Admin\Concerns\RequiresAdmin;
 use Livewire\Component;
 
 class Drivers extends Component
 {
+    use RequiresAdmin;
+
     public string $name = '';
 
     public string $line = '';

@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use App\Models\Place;
 use App\Models\PlaceReport;
+use Illuminate\Support\Facades\RateLimiter;
 use Livewire\Component;
 
 class PlacePage extends Component
@@ -17,6 +18,9 @@ class PlacePage extends Component
     public string $reportNote = '';
 
     public bool $reportSent = false;
+
+    /** Hidden field: a person never fills it, so a filled one is a bot. */
+    public string $website = '';
 
     public function mount(Place $place): void
     {
@@ -37,6 +41,23 @@ class PlacePage extends Component
      */
     public function submitReport(): void
     {
+        // Bots: answer like a success and store nothing.
+        if (filled($this->website)) {
+            $this->reset('reportReason', 'reportNote', 'showReport');
+            $this->reportSent = true;
+
+            return;
+        }
+
+        // Five reports an hour from one visitor.
+        $key = 'report|'.sha1(request()->ip().'|'.(string) request()->userAgent());
+
+        if (RateLimiter::tooManyAttempts($key, 5)) {
+            $this->addError('reportReason', 'وصلتنا تبليغات كتير من نفس الجهاز. جرّب تاني بعد شوية.');
+
+            return;
+        }
+
         $data = $this->validate([
             'reportReason' => ['required', 'in:'.implode(',', array_keys(PlaceReport::REASONS))],
             'reportNote' => ['nullable', 'string', 'max:300'],
@@ -51,6 +72,8 @@ class PlacePage extends Component
             'note' => ($data['reportNote'] ?? '') ?: null,
             'reporter_ip' => request()->ip(),
         ]);
+
+        RateLimiter::hit($key, 3600);
 
         $this->reset('reportReason', 'reportNote', 'showReport');
         $this->reportSent = true;

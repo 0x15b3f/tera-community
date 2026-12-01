@@ -3,10 +3,13 @@
 namespace App\Livewire\Admin;
 
 use App\Models\Message;
+use App\Livewire\Admin\Concerns\RequiresAdmin;
 use Livewire\Component;
 
 class Messages extends Component
 {
+    use RequiresAdmin;
+
     public string $filter = 'all';
 
     public function setFilter(string $filter): void

@@ -3,10 +3,13 @@
 namespace App\Livewire\Admin;
 
 use App\Models\Teacher;
+use App\Livewire\Admin\Concerns\RequiresAdmin;
 use Livewire\Component;
 
 class Teachers extends Component
 {
+    use RequiresAdmin;
+
     public string $name = '';
 
     public string $type = 'private';

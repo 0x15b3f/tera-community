@@ -3,10 +3,13 @@
 namespace App\Livewire\Admin;
 
 use App\Models\Category;
+use App\Livewire\Admin\Concerns\RequiresAdmin;
 use Livewire\Component;
 
 class Categories extends Component
 {
+    use RequiresAdmin;
+
     public string $name = '';
 
     public string $icon = 'i-pin';

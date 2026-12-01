@@ -1,9 +1,38 @@
-<IfModule mod_rewrite.c>
-    <IfModule mod_negotiation.c>
-        Options -MultiViews -Indexes
-    </IfModule>
+# Tera — public root (htdocs) hardening.
+# Two jobs: block what must never be downloadable, and send everything else to
+# Laravel's front controller.
 
+<IfModule mod_autoindex.c>
+    IndexIgnore *
+</IfModule>
+
+# Same placement Laravel ships with, so a host that forbids Options in
+# .htaccess cannot turn the whole site into a 500.
+<IfModule mod_negotiation.c>
+    Options -MultiViews -Indexes
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always unset X-Powered-By
+    Header unset X-Powered-By
+</IfModule>
+
+<IfModule mod_rewrite.c>
     RewriteEngine On
+
+    # The framework folder holds .env, storage, vendor and logs. Never served.
+    RewriteRule ^tera_app(/|$) - [F,L]
+
+    # Let the host's SSL and well-known checks through.
+    RewriteRule ^\.well-known/ - [L]
+
+    # Dotfiles (.env, .git, .htpasswd) and backup/dump/notes files.
+    RewriteRule (^|/)\. - [F,L]
+    RewriteRule \.(env|log|sql|bak|old|orig|save|swp|tmp|ini|lock|md|yml|yaml|zip|tar|gz|tgz|phar|sh)$ - [F,L,NC]
+
+    # Only the methods a browser needs.
+    RewriteCond %{REQUEST_METHOD} !^(GET|POST|HEAD|OPTIONS)$ [NC]
+    RewriteRule ^ - [F,L]
 
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
@@ -23,3 +52,15 @@
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]
 </IfModule>
+
+# Belt and braces for the files above, for hosts where the rewrite rules are
+# skipped (direct hits inside existing folders).
+<FilesMatch "^(\.env.*|composer\.(json|lock)|artisan|phpunit\.xml(\.dist)?|package(-lock)?\.json|.*\.(log|sql|bak|old|orig|save|swp|tmp|ini|lock|md|yml|yaml|zip|tar|gz|tgz|phar|sh))$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

@@ -5,6 +5,7 @@ namespace App\Livewire;
 use App\Models\Category;
 use App\Models\Place;
 use App\Support\MapsLink;
+use Illuminate\Support\Facades\RateLimiter;
 use Livewire\Component;
 
 class AddPlace extends Component
@@ -31,10 +32,29 @@ class AddPlace extends Component
 
     public bool $sent = false;
 
+    /** Hidden field: a person never fills it, so a filled one is a bot. */
+    public string $website = '';
+
     public string $waUrl = '';
 
     public function submit(): void
     {
+        // Bots: answer like a success and store nothing.
+        if (filled($this->website)) {
+            $this->sent = true;
+
+            return;
+        }
+
+        // Five submissions an hour from one visitor; the form is public.
+        $key = 'add-place|'.sha1(request()->ip().'|'.(string) request()->userAgent());
+
+        if (RateLimiter::tooManyAttempts($key, 5)) {
+            $this->addError('name', 'وصلنا طلبات كتير من نفس الجهاز. جرّب تاني بعد شوية.');
+
+            return;
+        }
+
         $data = $this->validate([
             'name' => ['required', 'string', 'min:2', 'max:100'],
             'category_id' => ['required', 'exists:categories,id'],
@@ -109,6 +129,8 @@ class AddPlace extends Component
             .'الموبايل: '.($place->phone ?: $place->whatsapp)."\n"
             .($place->address ? "العنوان: {$place->address}\n" : '')
             ."مقدّم الطلب: {$place->submitter_name} — {$place->submitter_phone}";
+
+        RateLimiter::hit($key, 3600);
 
         $this->waUrl = wa_link(setting('contact.whatsapp', '201016283173'), $text);
         $this->sent = true;

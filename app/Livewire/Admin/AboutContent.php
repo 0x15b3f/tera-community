@@ -5,10 +5,13 @@ namespace App\Livewire\Admin;
 use App\Models\AboutItem;
 use App\Models\Stat;
 use App\Models\Setting;
+use App\Livewire\Admin\Concerns\RequiresAdmin;
 use Livewire\Component;
 
 class AboutContent extends Component
 {
+    use RequiresAdmin;
+
     public string $intro = '';
 
     public string $martyrsIntro = '';

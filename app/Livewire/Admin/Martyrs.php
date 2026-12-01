@@ -3,10 +3,13 @@
 namespace App\Livewire\Admin;
 
 use App\Models\Martyr;
+use App\Livewire\Admin\Concerns\RequiresAdmin;
 use Livewire\Component;
 
 class Martyrs extends Component
 {
+    use RequiresAdmin;
+
     public string $name = '';
 
     public string $affiliation = '';
