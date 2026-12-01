@@ -80,6 +80,9 @@ class PublicPagesTest extends TestCase
             ->assertSee('?text=', false)
             ->assertSee('data-share', false)
             ->assertSee('data-share-url="'.route('place', $place->slug).'"', false)
+            // The share button is a real link to a WhatsApp share URL, so it
+            // still works when the share script is missing or blocked.
+            ->assertSee('href="https://wa.me/?text=', false)
             ->assertSee('شارك');
     }
 
@@ -90,8 +93,9 @@ class PublicPagesTest extends TestCase
 
         $this->get('/p/'.$place->slug)
             ->assertOk()
-            ->assertDontSee('wa.me', false)
+            ->assertDontSee('wa.me/20', false)
             ->assertDontSee('tel:', false)
+            ->assertSee('https://wa.me/?text=', false)
             ->assertSee('شارك');
     }
 

@@ -22,6 +22,8 @@
     $waPhone = $place->whatsapp ?: $place->phone;
     $waText = 'السلام عليكم، جاي من دليل تيره بخصوص '.$place->name;
     $shareText = $place->name.' — '.($place->tagline ?: ($place->category?->name ?? 'خدمة')).' في دليل تيره';
+    $shareUrl = route('place', $place->slug);
+    $waShare = 'https://wa.me/?text='.rawurlencode($shareText."\n".$shareUrl);
   @endphp
 
   <div class="big-actions">
@@ -34,13 +36,16 @@
     @if(filled($place->lat) && filled($place->lng))
     <a class="ba dir" href="{{ maps_link($place->lat, $place->lng, $place->name) }}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-nav"/></svg>اتجاهات</a>
     @endif
-    <button type="button" class="ba share" data-share
-            data-share-title="{{ $place->name }}"
-            data-share-text="{{ $shareText }}"
-            data-share-url="{{ route('place', $place->slug) }}"
-            aria-label="شارك المكان على واتساب أو أي تطبيق تاني">
+    {{-- A real link to a WhatsApp share URL, so sharing works even when the
+         share script is missing, blocked or the browser has no share sheet.
+         share.js upgrades it to the phone's native share sheet when there is one. --}}
+    <a class="ba share" href="{{ $waShare }}" target="_blank" rel="noopener" data-share
+       data-share-title="{{ $place->name }}"
+       data-share-text="{{ $shareText }}"
+       data-share-url="{{ $shareUrl }}"
+       aria-label="شارك المكان على واتساب أو أي تطبيق تاني">
       <svg class="ic"><use href="#i-share"/></svg>شارك
-    </button>
+    </a>
   </div>
 
   <div class="repbar">
