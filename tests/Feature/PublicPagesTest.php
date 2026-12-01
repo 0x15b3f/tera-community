@@ -68,6 +68,33 @@ class PublicPagesTest extends TestCase
             ->assertSee('مواعيد العمل');
     }
 
+    public function test_place_page_has_whatsapp_with_a_message_and_a_share_button(): void
+    {
+        $place = Place::where('name', 'صيدلية الشفاء')->firstOrFail();
+        $digits = preg_replace('/\D+/', '', (string) $place->phone);
+        $wa = 'https://wa.me/20'.substr($digits, 1);
+
+        $this->get('/p/'.$place->slug)
+            ->assertOk()
+            ->assertSee($wa, false)
+            ->assertSee('?text=', false)
+            ->assertSee('data-share', false)
+            ->assertSee('data-share-url="'.route('place', $place->slug).'"', false)
+            ->assertSee('شارك');
+    }
+
+    public function test_place_without_a_number_hides_call_and_whatsapp_but_keeps_share(): void
+    {
+        $place = Place::firstOrFail();
+        $place->update(['phone' => null, 'whatsapp' => null]);
+
+        $this->get('/p/'.$place->slug)
+            ->assertOk()
+            ->assertDontSee('wa.me', false)
+            ->assertDontSee('tel:', false)
+            ->assertSee('شارك');
+    }
+
     public function test_teacher_page_renders(): void
     {
         $teacher = Teacher::where('type', 'center')->firstOrFail();

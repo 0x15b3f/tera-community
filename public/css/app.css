@@ -363,3 +363,8 @@ html[data-theme="dark"] .hero{background:linear-gradient(135deg,#0F5138,#0A261D)
 html:not(.can-install) .install-btn{display:none!important}
 .round-btn.install-btn{cursor:pointer;color:var(--gt)}
 button.round-btn{font-family:inherit}
+
+/* share button on place pages */
+.big-actions{flex-wrap:wrap}
+.big-actions .ba{min-width:72px}
+.ba.share{background:var(--card);border:1.5px solid var(--g700);color:var(--gt);cursor:pointer;font-family:inherit}

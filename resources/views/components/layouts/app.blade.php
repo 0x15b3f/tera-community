@@ -96,5 +96,6 @@
 <x-partials.bnav :active="$navActive" />
 @livewireScripts
 <script src="{{ asset('pwa-install.js') }}?v=3" defer></script>
+<script src="{{ asset('js/share.js') }}?v={{ @filemtime(public_path('js/share.js')) ?: 1 }}" defer></script>
 </body>
 </html>

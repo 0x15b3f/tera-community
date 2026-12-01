@@ -26,15 +26,19 @@
     @endif
     @if($actions && ! $compact)
       <div class="pactions">
-        <a class="abtn solid" href="{{ tel_link($place->phone) }}"><svg class="ic"><use href="#i-phone"/></svg>اتصال</a>
-        <a class="abtn wa" href="{{ wa_link($place->whatsapp ?? $place->phone) }}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>واتساب</a>
+        @if (filled($place->phone))
+          <a class="abtn solid" href="{{ tel_link($place->phone) }}"><svg class="ic"><use href="#i-phone"/></svg>اتصال</a>
+        @endif
+        @if (filled($place->whatsapp ?: $place->phone))
+          <a class="abtn wa" href="{{ wa_link($place->whatsapp ?: $place->phone) }}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>واتساب</a>
+        @endif
         @if(filled($place->lat) && filled($place->lng))
         <a class="abtn" href="{{ maps_link($place->lat, $place->lng, $place->name) }}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-nav"/></svg>اتجاهات</a>
         @endif
       </div>
     @endif
   </div>
-  @if($compact)
+  @if($compact && filled($place->phone))
     <a class="abtn solid" style="align-self:center" href="{{ tel_link($place->phone) }}"><svg class="ic"><use href="#i-phone"/></svg></a>
   @endif
 </div>

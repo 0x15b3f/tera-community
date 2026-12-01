@@ -49,9 +49,11 @@ if (! function_exists('setting')) {
 
 if (! function_exists('wa_link')) {
     /**
-     * Build a wa.me link from a local Egyptian number.
+     * Build a wa.me link from a local Egyptian number, optionally with the
+     * first message pre-filled. Empty string when there is no number, so the
+     * button can be hidden instead of linking to nowhere.
      */
-    function wa_link(?string $phone): string
+    function wa_link(?string $phone, ?string $text = null): string
     {
         $digits = preg_replace('/\D+/', '', (string) $phone);
 
@@ -61,7 +63,17 @@ if (! function_exists('wa_link')) {
             $digits = '20'.substr($digits, 1);
         }
 
-        return 'https://wa.me/'.$digits;
+        if ($digits === '') {
+            return '';
+        }
+
+        $url = 'https://wa.me/'.$digits;
+
+        if (filled($text)) {
+            $url .= '?text='.rawurlencode($text);
+        }
+
+        return $url;
     }
 }
 

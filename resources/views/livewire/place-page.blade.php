@@ -18,12 +18,29 @@
     @endif
   </div>
 
+  @php
+    $waPhone = $place->whatsapp ?: $place->phone;
+    $waText = 'السلام عليكم، جاي من دليل تيره بخصوص '.$place->name;
+    $shareText = $place->name.' — '.($place->tagline ?: ($place->category?->name ?? 'خدمة')).' في دليل تيره';
+  @endphp
+
   <div class="big-actions">
-    <a class="ba call" href="{{ tel_link($place->phone) }}"><svg class="ic"><use href="#i-phone"/></svg>اتصال</a>
-    <a class="ba wapp" href="{{ wa_link($place->whatsapp ?? $place->phone) }}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>واتساب</a>
+    @if (filled($place->phone))
+      <a class="ba call" href="{{ tel_link($place->phone) }}"><svg class="ic"><use href="#i-phone"/></svg>اتصال</a>
+    @endif
+    @if (filled($waPhone))
+      <a class="ba wapp" href="{{ wa_link($waPhone, $waText) }}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>واتساب</a>
+    @endif
     @if(filled($place->lat) && filled($place->lng))
     <a class="ba dir" href="{{ maps_link($place->lat, $place->lng, $place->name) }}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-nav"/></svg>اتجاهات</a>
     @endif
+    <button type="button" class="ba share" data-share
+            data-share-title="{{ $place->name }}"
+            data-share-text="{{ $shareText }}"
+            data-share-url="{{ route('place', $place->slug) }}"
+            aria-label="شارك المكان على واتساب أو أي تطبيق تاني">
+      <svg class="ic"><use href="#i-share"/></svg>شارك
+    </button>
   </div>
 
   <div class="card">
