@@ -40,7 +40,7 @@
           <svg class="ic" style="width:16px;height:16px;color:var(--muted)"><use href="#i-search"/></svg>
           <input type="search" wire:model.live.debounce.400ms="search" placeholder="ابحث بالاسم…" style="border:none;background:transparent;outline:none;font-family:inherit;font-size:12.5px;font-weight:700">
         </div>
-        <span class="pill on">{{ ar_num(count($items)) }} {{ $types[$type][0] }}</span>
+        <span class="pill on">{{ ar_num(count($items)) }} {{ $types[$type][0] }}@if ($categoryName) · {{ $categoryName }}@endif</span>
       </div>
 
       @if ($type === 'place')
@@ -53,7 +53,13 @@
       @endif
 
       @if (count($items) === 0)
-        <div style="text-align:center;padding:22px;color:var(--muted);font-weight:700">{{ $types[$type][1] }}</div>
+        <div style="text-align:center;padding:22px;color:var(--muted);font-weight:700">@if (trim($search) !== '')
+          مفيش نتايج للبحث «{{ trim($search) }}» في {{ $types[$type][0] }}.
+        @elseif ($categoryName)
+          مفيش أماكن في تصنيف «{{ $categoryName }}» دلوقتي.
+        @else
+          {{ $types[$type][1] }}
+        @endif</div>
       @else
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px">
           @foreach ($items as $item)

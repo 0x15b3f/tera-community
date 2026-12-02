@@ -32,8 +32,17 @@ class QrCodes extends Component
         }
     }
 
+    /** Categories whose records live in their own table, not in places. */
+    private const OWN_TAB = ['teachers' => 'teacher', 'centers' => 'teacher'];
+
     public function pickCategory(string $slug): void
     {
+        if (isset(self::OWN_TAB[$slug])) {
+            $this->pickType(self::OWN_TAB[$slug]);
+
+            return;
+        }
+
         $this->category = $this->category === $slug ? '' : $slug;
     }
 
@@ -64,6 +73,9 @@ class QrCodes extends Component
                 'dark' => '#0B3B2C',
                 'light' => '#FFFFFF',
             ]),
+            'categoryName' => $type === 'place' && $this->category !== ''
+                ? Category::where('slug', $this->category)->value('name')
+                : null,
             'categories' => $type === 'place'
                 ? Category::query()->where('is_active', true)->orderBy('sort_order')->orderBy('name')->get(['name', 'slug', 'icon'])
                 : collect(),

@@ -281,4 +281,22 @@ class QrCardTest extends TestCase
             @unlink($file);
         }
     }
+
+    public function test_empty_states_follow_the_search_and_category_and_teacher_chips_open_the_teacher_tab(): void
+    {
+        $admin = $this->admin();
+        $lw = \Livewire\Livewire::actingAs($admin)->test(\App\Livewire\Admin\QrCodes::class);
+        $lw->assertSee($this->place()->name)
+            ->set('category', 'transport')->assertSee('· '.\App\Models\Category::where('slug', 'transport')->value('name'))
+            ->set('search', 'zzzxxqq')->assertSee('مفيش نتايج للبحث')
+            ->set('search', '')->set('category', 'ads')->assertDontSee('مفيش');
+        // A category with no places says so by name.
+        $empty = \App\Models\Category::create(['name' => 'تصنيف فاضي', 'slug' => 'empty-cat', 'icon' => 'pin', 'is_active' => true, 'sort_order' => 99]);
+        $lw->set('category', 'empty-cat')->assertSee('مفيش أماكن في تصنيف «تصنيف فاضي»');
+        // The teachers / centers chips jump to the teacher tab instead of an empty list.
+        $teacher = \App\Models\Teacher::where('is_active', true)->firstOrFail();
+        $lw->call('pickCategory', 'teachers')->assertSet('type', 'teacher')->assertSee($teacher->name);
+        // "All" lists every place again.
+        $lw->call('pickType', 'place')->set('category', '')->assertSee($this->place()->name);
+    }
 }
