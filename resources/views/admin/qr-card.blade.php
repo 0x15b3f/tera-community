@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>بطاقة QR — {{ $place->name }}</title>
+<title>بطاقة QR — {{ $item->name }}</title>
 <link rel="icon" href="{{ asset('images/logo-icon.svg') }}" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -151,8 +151,8 @@ body{font-family:'Cairo','Noto Sans Arabic',sans-serif;color:var(--ink);-webkit-
 
 <div class="bar">
   <div class="grp">
-    <a href="{{ route('admin.qr') }}">→ كل الأماكن</a>
-    <span class="ttl">{{ $place->name }}</span>
+    <a href="{{ $backUrl }}">→ رجوع لكل الكروت</a>
+    <span class="ttl">{{ $item->name }}</span>
   </div>
   <div class="grp">
     @foreach ($templates as $id => $t)
@@ -165,8 +165,8 @@ body{font-family:'Cairo','Noto Sans Arabic',sans-serif;color:var(--ink);-webkit-
   <div class="grp">
     <span class="hint">في الطباعة: «حجم فعلي 100%» + «خلفيات ورسومات»</span>
     <button type="button" onclick="window.print()">طباعة / PDF</button>
-    <a href="{{ route('admin.qr.png', $place) }}">PNG</a>
-    <a href="{{ route('admin.qr.svg', $place) }}">SVG</a>
+    <a href="{{ $pngUrl }}">PNG</a>
+    <a href="{{ $svgUrl }}">SVG</a>
   </div>
 </div>
 

@@ -135,6 +135,9 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/messages', Messages::class)->name('messages');
     Route::get('/orders', Orders::class)->name('orders');
     Route::get('/qr', QrCodes::class)->name('qr');
+    Route::get('/qr/item/{type}/{key}/png', [QrCardController::class, 'pngItem'])->name('qr.item.png');
+    Route::get('/qr/item/{type}/{key}/svg', [QrCardController::class, 'svgItem'])->name('qr.item.svg');
+    Route::get('/qr/item/{type}/{key}', [QrCardController::class, 'showItem'])->name('qr.item');
     Route::get('/qr/{place}/png', [QrCardController::class, 'png'])->name('qr.png');
     Route::get('/qr/{place}/svg', [QrCardController::class, 'svg'])->name('qr.svg');
     Route::get('/qr/{place}', [QrCardController::class, 'show'])->name('qr.card');

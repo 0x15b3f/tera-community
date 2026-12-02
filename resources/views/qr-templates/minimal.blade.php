@@ -5,16 +5,16 @@
     <img src="{{ asset('images/logo-icon.svg') }}" alt="">
     <div class="nm">{{ $site }}<small>دليل القرية</small></div>
   </div>
-  <div class="ckick">بطاقة المكان</div>
+  <div class="ckick">{{ $item->kicker }}</div>
 </div>
 
 <div class="cmain">
-  @if ($place->category)
-    <div class="cchip"><svg class="ic"><use href="#i-{{ $place->category->icon ?? 'pin' }}"/></svg>{{ $place->category->name }}</div>
+  @if (filled($item->label))
+    <div class="cchip"><svg class="ic"><use href="#i-{{ $item->icon }}"/></svg>{{ $item->label }}</div>
   @endif
-  <h1 class="cname">{{ $place->name }}</h1>
-  @if (filled($place->tagline))
-    <p class="ctag">{{ $place->tagline }}</p>
+  <h1 class="cname">{{ $item->name }}</h1>
+  @if (filled($item->tagline))
+    <p class="ctag">{{ $item->tagline }}</p>
   @endif
 </div>
 
@@ -23,7 +23,7 @@
   <div class="ccta">
     <span class="for-a4">امسح الكود</span>
     <span class="for-sticker">امسح الكود</span>
-    <small>المواعيد • التليفون • المكان على الخريطة</small>
+    <small>{{ $item->perks }}</small>
   </div>
   <div class="curl">{{ $short }}</div>
 </div>

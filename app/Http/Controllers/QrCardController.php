@@ -4,35 +4,75 @@ namespace App\Http\Controllers;
 
 use App\Models\Place;
 use App\Support\QrCode;
+use App\Support\QrSubjects;
 use App\Support\QrTemplates;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
 class QrCardController extends Controller
 {
     private const SIZES = ['a4', 'sticker'];
 
-    /** The print-ready card for one place (A4 poster or small sticker). */
+    /** The print-ready card for one place (kept for old links). */
     public function show(Request $request, Place $place): Response
+    {
+        return $this->card($request, QrSubjects::describe('place', $place->loadMissing('category')));
+    }
+
+    public function png(Place $place): Response
+    {
+        return $this->pngFor(QrSubjects::describe('place', $place));
+    }
+
+    public function svg(Place $place): Response
+    {
+        return $this->svgFor(QrSubjects::describe('place', $place));
+    }
+
+    /** Card / PNG / SVG for any type: place, teacher, driver or offer. */
+    public function showItem(Request $request, string $type, string $key): Response
+    {
+        return $this->card($request, $this->subject($type, $key));
+    }
+
+    public function pngItem(string $type, string $key): Response
+    {
+        return $this->pngFor($this->subject($type, $key));
+    }
+
+    public function svgItem(string $type, string $key): Response
+    {
+        return $this->svgFor($this->subject($type, $key));
+    }
+
+    private function subject(string $type, string $key): object
+    {
+        abort_unless(QrSubjects::exists($type), 404);
+
+        return QrSubjects::find($type, $key) ?? abort(404);
+    }
+
+    private function card(Request $request, object $item): Response
     {
         $template = QrTemplates::exists($request->query('t')) ? $request->query('t') : QrTemplates::DEFAULT;
         $tpl = QrTemplates::get($template);
         $size = $this->pick($request->query('s'), self::SIZES, 'a4');
-        $url = route('place', $place->slug);
-        $host = preg_replace('#^www\.#', '', (string) parse_url($url, PHP_URL_HOST));
+        $isPlace = $item->type === 'place';
 
         return response()
             ->view('admin.qr-card', [
-                'place' => $place->loadMissing('category'),
+                'item' => $item,
                 'template' => $template,
                 'tpl' => $tpl,
                 'templates' => QrTemplates::all(),
                 'size' => $size,
-                'url' => $url,
-                'host' => $host,
-                'short' => $host.'/p/'.$place->slug,
-                'qr' => QrCode::svg($url, [
+                'url' => $item->url,
+                'host' => $item->host,
+                'short' => $item->short,
+                'backUrl' => route('admin.qr', ['type' => $item->type]),
+                'pngUrl' => $isPlace ? route('admin.qr.png', $item->key) : route('admin.qr.item.png', [$item->type, $item->key]),
+                'svgUrl' => $isPlace ? route('admin.qr.svg', $item->key) : route('admin.qr.item.svg', [$item->type, $item->key]),
+                'qr' => QrCode::svg($item->url, [
                     'level' => 'M',
                     'pixel' => 1,
                     'quiet' => 2,
@@ -45,21 +85,21 @@ class QrCardController extends Controller
     }
 
     /** The bare code as a high-resolution PNG, for sticking onto any design. */
-    public function png(Place $place): Response
+    private function pngFor(object $item): Response
     {
-        $png = QrCode::png(route('place', $place->slug), 32, 4, '#0B3B2C', '#FFFFFF', 'M');
+        $png = QrCode::png($item->url, 32, 4, '#0B3B2C', '#FFFFFF', 'M');
 
         return response($png, 200, [
             'Content-Type' => 'image/png',
-            'Content-Disposition' => 'attachment; filename="'.$this->filename($place).'.png"',
+            'Content-Disposition' => 'attachment; filename="'.$item->filename.'.png"',
             'Cache-Control' => 'private, max-age=0, no-store',
         ]);
     }
 
     /** The bare code as a vector SVG, for printing at any size. */
-    public function svg(Place $place): Response
+    private function svgFor(object $item): Response
     {
-        $svg = QrCode::svg(route('place', $place->slug), [
+        $svg = QrCode::svg($item->url, [
             'level' => 'M',
             'pixel' => 12,
             'quiet' => 4,
@@ -69,7 +109,7 @@ class QrCardController extends Controller
 
         return response($svg, 200, [
             'Content-Type' => 'image/svg+xml; charset=UTF-8',
-            'Content-Disposition' => 'attachment; filename="'.$this->filename($place).'.svg"',
+            'Content-Disposition' => 'attachment; filename="'.$item->filename.'.svg"',
             'Cache-Control' => 'private, max-age=0, no-store',
         ]);
     }
@@ -79,10 +119,4 @@ class QrCardController extends Controller
         return in_array($value, $allowed, true) ? $value : $fallback;
     }
 
-    private function filename(Place $place): string
-    {
-        $slug = Str::slug((string) $place->slug);
-
-        return 'qr-'.($slug !== '' ? $slug : 'place-'.$place->getKey());
-    }
 }

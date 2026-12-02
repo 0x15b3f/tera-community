@@ -194,4 +194,75 @@ class QrCardTest extends TestCase
             $page->assertSee($t['label']);
         }
     }
+
+    public function test_teachers_drivers_and_offers_get_cards_with_the_right_public_url(): void
+    {
+        $admin = $this->admin();
+        $teacher = \App\Models\Teacher::where('is_active', true)->firstOrFail();
+        $driver = \App\Models\Driver::where('is_active', true)->firstOrFail();
+
+        $this->actingAs($admin)->get(route('admin.qr.item', ['teacher', $teacher->slug]))
+            ->assertOk()->assertSee($teacher->name)->assertSee(parse_url(route('teacher', $teacher->slug), PHP_URL_PATH), false)
+            ->assertSee('shape-rendering="crispEdges"', false);
+
+        $this->actingAs($admin)->get(route('admin.qr.item', ['driver', $driver->getKey(), 't' => 'bold', 's' => 'sticker']))
+            ->assertOk()->assertSee($driver->name)->assertSee('t-bold', false)->assertSee('/order/'.$driver->getKey(), false);
+
+        $this->actingAs($admin)->get(route('admin.qr.item.png', ['driver', $driver->getKey()]))
+            ->assertOk()->assertHeader('Content-Type', 'image/png');
+        $this->actingAs($admin)->get(route('admin.qr.item.svg', ['teacher', $teacher->slug]))
+            ->assertOk()->assertSee('<svg', false);
+    }
+
+    public function test_an_offer_card_points_at_its_place_or_the_offers_page(): void
+    {
+        $offer = \App\Models\Offer::with('place')->firstOrFail();
+        $item = \App\Support\QrSubjects::find('offer', (string) $offer->getKey());
+        $this->assertSame($offer->place ? route('place', $offer->place->slug) : route('offers'), $item->url);
+        $this->actingAs($this->admin())->get(route('admin.qr.item', ['offer', $offer->getKey()]))
+            ->assertOk()->assertSee($offer->title);
+    }
+
+    public function test_unknown_types_and_missing_records_are_404(): void
+    {
+        $admin = $this->admin();
+        $this->actingAs($admin)->get('/admin/qr/item/martian/1')->assertNotFound();
+        $this->actingAs($admin)->get('/admin/qr/item/driver/999999')->assertNotFound();
+        $this->actingAs($admin)->get('/admin/qr/item/teacher/no-such-slug')->assertNotFound();
+    }
+
+    public function test_item_cards_need_an_admin(): void
+    {
+        $driver = \App\Models\Driver::firstOrFail();
+        $this->get(route('admin.qr.item', ['driver', $driver->getKey()]))->assertRedirect();
+    }
+
+    public function test_the_qr_page_has_a_tab_for_each_type(): void
+    {
+        $admin = $this->admin();
+        $teacher = \App\Models\Teacher::where('is_active', true)->firstOrFail();
+        $driver = \App\Models\Driver::where('is_active', true)->firstOrFail();
+
+        $this->actingAs($admin)->get('/admin/qr')->assertOk()->assertSee('المدرسين والسناتر')->assertSee('السواقين');
+        $this->actingAs($admin)->get('/admin/qr?type=teacher')->assertOk()->assertSee($teacher->name)
+            ->assertSee(route('admin.qr.item', ['teacher', $teacher->slug, 't' => 'classic']), false);
+        $this->actingAs($admin)->get('/admin/qr?type=driver')->assertOk()->assertSee($driver->name);
+
+        \Livewire\Livewire::actingAs($admin)->test(\App\Livewire\Admin\QrCodes::class)
+            ->call('pickType', 'driver')->assertSee($driver->name)
+            ->call('pickType', 'nonsense')->assertSet('type', 'driver');
+    }
+
+    public function test_every_template_renders_for_every_type(): void
+    {
+        $admin = $this->admin();
+        $ids = array_keys(\App\Support\QrTemplates::all());
+        foreach (array_keys(\App\Support\QrSubjects::types()) as $type) {
+            $item = \App\Support\QrSubjects::list($type)[0] ?? null;
+            if (! $item) { continue; }
+            foreach ($ids as $id) {
+                $this->actingAs($admin)->get(route('admin.qr.item', [$type, $item->key, 't' => $id]))->assertOk()->assertSee($item->name);
+            }
+        }
+    }
 }
