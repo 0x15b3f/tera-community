@@ -6,7 +6,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased}
 body{font-family:'Cairo','Noto Sans Arabic',sans-serif;background:var(--cream);color:var(--ink);direction:rtl}
-.page{width:100%;max-width:430px;margin:0 auto;background:var(--cream);min-height:100vh;padding-bottom:104px}
+.page{width:100%;max-width:430px;margin:0 auto;background:var(--cream);min-height:100vh;min-height:100dvh;padding-bottom:104px;overflow-x:clip}
 .ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .ic.f{fill:currentColor;stroke:none}
 b,strong{font-weight:800}
@@ -226,7 +226,7 @@ b,strong{font-weight:800}
 .m-card .yr{margin-right:auto;font-size:10.5px;font-weight:800;color:var(--amber-d);background:#FCEED3;border-radius:8px;padding:3px 9px}
 
 /* admin (desktop) */
-.admin{width:100%;max-width:1366px;background:#F4F1E8;min-height:100vh;display:flex}
+.admin{width:100%;max-width:1366px;background:#F4F1E8;min-height:100vh;min-height:100dvh;display:flex}
 .side{width:240px;background:linear-gradient(180deg,var(--g800),var(--g900));color:#fff;padding:20px 14px;flex:none}
 .side .brand{margin-bottom:26px;padding:0 6px}
 .side .wm{color:#fff}
@@ -292,7 +292,8 @@ button{font-family:inherit;cursor:pointer}
 /* admin forms */
 .adminform{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 16px;box-shadow:var(--sh)}
 .adminform h2{font-size:15px;font-weight:800;color:var(--gt9);display:flex;align-items:center;gap:7px;margin-bottom:12px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.grid2>*{min-width:0}
 .field{margin-bottom:10px}
 .field label{display:block;font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:5px}
 .field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:9px 11px;font-family:inherit;font-size:13px;font-weight:600;color:var(--ink);background:#FCFBF7}
@@ -399,3 +400,42 @@ html[data-theme="dark"] .asearch{background:var(--card)!important}
 html[data-theme="dark"] .login-wrap{background:linear-gradient(160deg,#0B3B2C,#07120E)}
 html[data-theme="dark"] .auser,html[data-theme="dark"] .astat,html[data-theme="dark"] .apanel,html[data-theme="dark"] .login-card{background:var(--card)}
 html[data-theme="dark"] .search-form input::placeholder,html[data-theme="dark"] .search,html[data-theme="dark"] .mapsearch{color:#93A59B}
+
+/* ---- responsive / landscape fixes (rev9) ---- */
+html,body{max-width:100%;overflow-x:clip}
+/* honeypot: hidden without pushing the RTL page sideways */
+.hp-field{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;opacity:0;pointer-events:none}
+.field input,.field select,.field textarea{max-width:100%;min-width:0}
+.adminform{max-width:calc(100% - 32px)}
+.page img,.page video{max-width:100%}
+.apanel{overflow-x:auto}
+.amain{min-width:0}
+.side{position:sticky;top:0;align-self:flex-start;height:100vh;height:100dvh;overflow-y:auto}
+.astats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+
+/* phone landscape / short screens: wider centered page, compact nav, no sticky bars eating height */
+@media (orientation:landscape) and (max-height:520px){
+  .page{max-width:640px;padding-bottom:68px;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+  .appbar,.ihead{position:static;padding-top:8px;padding-bottom:4px}
+  .bnav{bottom:calc(6px + env(safe-area-inset-bottom));max-width:520px;padding:4px 6px}
+  .bnav .bi{flex-direction:row;gap:5px;width:auto;padding:3px 6px;font-size:10px}
+  .bnav .bi .ic{width:18px;height:18px}
+  .bnav .bi.on .icwrap{padding:3px 8px}
+  .vbanner{margin-top:10px}
+}
+/* admin on narrow screens: icon rail instead of a 240px sidebar */
+@media (max-width:900px){
+  .side{width:64px;padding:14px 8px}
+  .side .brand{justify-content:center;padding:0;margin-bottom:14px}
+  .side .wm{display:none}
+  .snav a{font-size:0;gap:0;justify-content:center;padding:10px 0}
+  .snav a .ic{width:20px;height:20px}
+  .amain{padding:14px 14px}
+  .atop{flex-wrap:wrap;gap:10px}
+  .atop .asearch{max-width:none;min-width:0}
+  .astats{gap:10px}
+  .astat{padding:12px}
+}
+@media (max-height:520px){
+  .login-wrap{align-items:flex-start;padding:14px}
+}

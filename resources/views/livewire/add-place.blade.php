@@ -18,7 +18,7 @@
   @else
     <form class="adminform" wire:submit="submit">
       {{-- Hidden from people, filled by bots. --}}
-      <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true">
+      <div class="hp-field" aria-hidden="true">
         <label for="hp-site">Website</label>
         <input id="hp-site" type="text" wire:model="website" tabindex="-1" autocomplete="off">
       </div>
