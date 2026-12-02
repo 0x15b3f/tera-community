@@ -4,20 +4,20 @@ namespace App\Http\Controllers;
 
 use App\Models\Place;
 use App\Support\QrCode;
+use App\Support\QrTemplates;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
 class QrCardController extends Controller
 {
-    private const TEMPLATES = ['classic', 'dark'];
-
     private const SIZES = ['a4', 'sticker'];
 
     /** The print-ready card for one place (A4 poster or small sticker). */
     public function show(Request $request, Place $place): Response
     {
-        $template = $this->pick($request->query('t'), self::TEMPLATES, 'classic');
+        $template = QrTemplates::exists($request->query('t')) ? $request->query('t') : QrTemplates::DEFAULT;
+        $tpl = QrTemplates::get($template);
         $size = $this->pick($request->query('s'), self::SIZES, 'a4');
         $url = route('place', $place->slug);
         $host = preg_replace('#^www\.#', '', (string) parse_url($url, PHP_URL_HOST));
@@ -26,6 +26,8 @@ class QrCardController extends Controller
             ->view('admin.qr-card', [
                 'place' => $place->loadMissing('category'),
                 'template' => $template,
+                'tpl' => $tpl,
+                'templates' => QrTemplates::all(),
                 'size' => $size,
                 'url' => $url,
                 'host' => $host,
@@ -34,7 +36,7 @@ class QrCardController extends Controller
                     'level' => 'M',
                     'pixel' => 1,
                     'quiet' => 2,
-                    'dark' => '#0B3B2C',
+                    'dark' => $tpl['vars']['qr-ink'],
                     'light' => '#FFFFFF',
                 ]),
                 'site' => setting('site.name', 'تيره'),

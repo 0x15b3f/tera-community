@@ -9,6 +9,25 @@
       للطباعة على ورق A4 اختار «A4»، ولو عايز ستيكر صغير يلزق على الزجاج اختار «ستيكر».
     </div>
 
+    <div class="apanel" style="margin-bottom:14px">
+      <div class="ph"><h2>اختار القالب</h2><span class="pill on">{{ ar_num(count($templates)) }} قوالب</span></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px">
+        @foreach ($templates as $id => $t)
+          @php $v = $t['vars']; @endphp
+          <button type="button" wire:click="pickTemplate('{{ $id }}')" wire:key="tpl-{{ $id }}"
+            style="border:2px solid {{ $template === $id ? 'var(--green)' : 'var(--line)' }};border-radius:14px;padding:6px;background:#fff;cursor:pointer;font-family:inherit;text-align:center">
+            <div style="position:relative;aspect-ratio:210/297;border-radius:8px;overflow:hidden;background:{{ $v['bg'] }};border:1px solid {{ $v['line'] }};display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:7px 5px">
+              <div style="width:60%;height:5px;border-radius:3px;background:{{ $v['accent'] }}"></div>
+              <div style="font-size:9px;font-weight:900;color:{{ $v['ink'] }};line-height:1.2">اسم المكان</div>
+              <div style="width:46%;aspect-ratio:1;background:#fff;border:2px solid {{ $v['qr'] }};border-radius:{{ $t['variant'] === 'frame' ? '50%' : '4px' }};padding:2px;line-height:0">{!! preg_replace('/width="[^"]*" height="[^"]*"/', 'width="100%" height="100%"', $thumb, 1) !!}</div>
+              <div style="width:70%;height:4px;border-radius:2px;background:{{ $v['muted'] }};opacity:.6"></div>
+            </div>
+            <div style="font-size:11px;font-weight:800;margin-top:5px;color:var(--gt9)">{{ $t['label'] }}</div>
+          </button>
+        @endforeach
+      </div>
+    </div>
+
     <div class="apanel">
       <div class="ph">
         <div style="display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:8px 12px">
@@ -39,7 +58,7 @@
                 <div class="sub" style="font-size:11px;color:var(--muted);font-weight:700">{{ $place->category->name ?? 'بدون تصنيف' }}</div>
               </div>
               <div style="display:flex;align-items:center;gap:6px;flex:none">
-                <a class="abtn-primary" href="{{ route('admin.qr.card', $place) }}" target="_blank" rel="noopener" style="padding:7px 11px;font-size:11.5px">
+                <a class="abtn-primary" href="{{ route('admin.qr.card', ['place' => $place, 't' => $template]) }}" target="_blank" rel="noopener" style="padding:7px 11px;font-size:11.5px">
                   <svg class="ic"><use href="#i-qr"/></svg>بطاقة QR
                 </a>
                 <a class="abtn" href="{{ route('admin.qr.png', $place) }}" title="تحميل الكود PNG">

@@ -19,40 +19,47 @@ html,body{background:#DCD8CB}
 body{font-family:'Cairo','Noto Sans Arabic',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
 
 /* ---- toolbar (screen only) ---- */
-.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;background:var(--g900);color:#fff;font-size:12px;font-weight:800}
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 14px;background:var(--g900);color:#fff;font-size:12px;font-weight:800}
 .bar .grp{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.bar .ttl{font-size:13px;font-weight:900;margin-inline-end:6px}
-.bar a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.10);border-radius:9px;padding:6px 10px;white-space:nowrap}
+.bar .ttl{font-size:13px;font-weight:900;margin-inline-end:4px}
+.bar a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.10);border-radius:9px;padding:5px 9px;white-space:nowrap}
 .bar a.on{background:var(--amber);border-color:var(--amber);color:#3B2A00}
 .bar button{font-family:inherit;font-size:12px;font-weight:900;color:#fff;background:var(--green);border:none;border-radius:9px;padding:7px 13px;cursor:pointer;white-space:nowrap}
 .bar .hint{font-size:10.5px;font-weight:700;opacity:.75}
+.bar .sep{width:1px;height:18px;background:rgba(255,255,255,.25);margin:0 3px}
 
 .stage{padding:16px;display:flex;justify-content:center;align-items:flex-start}
 
-/* ---- the card ---- */
+/* ---- the card: everything is driven by these custom properties ---- */
 .card{
-  background:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;
+  --c-bg:#fff;--c-ink:#0B3B2C;--c-muted:#71827A;--c-accent:#146B49;--c-accent-ink:#fff;
+  --c-soft:#E9F3EE;--c-line:#EAE4D6;--c-qr:#0F5138;
+  position:relative;overflow:hidden;display:flex;flex-direction:column;
+  background:var(--c-bg);color:var(--c-ink);
   -webkit-print-color-adjust:exact;print-color-adjust:exact;
   box-shadow:0 10px 30px rgba(20,40,30,.18);
 }
+.card>*{position:relative;z-index:1}
+.cdeco{position:absolute;inset:0;z-index:0;pointer-events:none}
+
 .chead{display:flex;align-items:center;justify-content:space-between;gap:4mm}
 .cbrand{display:flex;align-items:center;gap:3mm}
 .cbrand img{width:13mm;height:13mm;display:block}
-.cbrand .nm{font-size:7mm;font-weight:900;color:var(--g900);line-height:1}
-.cbrand .nm small{display:block;font-size:3.2mm;font-weight:700;color:var(--muted);margin-top:1.2mm}
-.ckick{font-size:3.2mm;font-weight:800;color:var(--g700);background:#E9F3EE;border-radius:999px;padding:2mm 4.5mm;white-space:nowrap}
+.cbrand .nm{font-size:7mm;font-weight:900;color:var(--c-ink);line-height:1}
+.cbrand .nm small{display:block;font-size:3.2mm;font-weight:700;color:var(--c-muted);margin-top:1.2mm}
+.ckick{font-size:3.2mm;font-weight:800;color:var(--c-accent);background:var(--c-soft);border-radius:999px;padding:2mm 4.5mm;white-space:nowrap}
 .cmain{text-align:center;display:flex;flex-direction:column;align-items:center;gap:3.5mm}
-.cchip{display:inline-flex;align-items:center;gap:2mm;background:#E9F3EE;color:var(--g700);border-radius:999px;padding:2.2mm 5mm;font-size:3.4mm;font-weight:800}
+.cchip{display:inline-flex;align-items:center;gap:2mm;background:var(--c-soft);color:var(--c-accent);border-radius:999px;padding:2.2mm 5mm;font-size:3.4mm;font-weight:800}
 .cchip .ic{width:4.4mm;height:4.4mm;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.cname{font-size:13mm;font-weight:900;line-height:1.25;color:var(--g900)}
-.ctag{font-size:4.2mm;font-weight:700;color:var(--muted);max-width:150mm;line-height:1.5}
+.cname{font-size:13mm;font-weight:900;line-height:1.25;color:var(--c-ink)}
+.ctag{font-size:4.2mm;font-weight:700;color:var(--c-muted);max-width:150mm;line-height:1.5}
 .cscan{display:flex;flex-direction:column;align-items:center;gap:3.5mm}
-.cqr{padding:6mm;border-radius:8mm;border:1.2mm solid var(--g800);background:#fff;line-height:0}
+.cqr{padding:6mm;border-radius:8mm;border:1.2mm solid var(--c-qr);background:#fff;line-height:0}
 .cqr svg{display:block;width:74mm;height:74mm}
-.ccta{font-size:5mm;font-weight:900;color:var(--g900);line-height:1.5;text-align:center}
-.ccta small{display:block;font-size:3.6mm;font-weight:700;color:var(--muted);margin-top:1mm}
-.curl{font-size:3.2mm;font-weight:700;color:var(--muted);direction:ltr;letter-spacing:.2px}
-.cfoot{display:flex;align-items:center;justify-content:space-between;gap:4mm;border-top:.4mm solid var(--line);padding-top:4mm;font-size:3mm;font-weight:700;color:var(--muted)}
+.ccta{font-size:5mm;font-weight:900;color:var(--c-ink);line-height:1.5;text-align:center}
+.ccta small{display:block;font-size:3.6mm;font-weight:700;color:var(--c-muted);margin-top:1mm}
+.curl{font-size:3.2mm;font-weight:700;color:var(--c-muted);direction:ltr;letter-spacing:.2px}
+.cfoot{display:flex;align-items:center;justify-content:space-between;gap:4mm;border-top:.4mm solid var(--c-line);padding-top:4mm;font-size:3mm;font-weight:700;color:var(--c-muted)}
 .for-sticker{display:none}
 
 /* ---- A4 poster ---- */
@@ -69,7 +76,7 @@ body{font-family:'Cairo','Noto Sans Arabic',sans-serif;color:var(--ink);-webkit-
 .s-sticker .chead{grid-area:head;gap:2mm}
 .s-sticker .cmain{grid-area:main;text-align:right;align-items:flex-start;gap:1.1mm}
 .s-sticker .cscan{grid-area:scan;gap:1.4mm}
-.s-sticker .cfoot{grid-area:foot;border-top:.25mm solid var(--line);padding-top:1.2mm;font-size:1.8mm;gap:2mm}
+.s-sticker .cfoot{grid-area:foot;border-top:.25mm solid var(--c-line);padding-top:1.2mm;font-size:1.8mm;gap:2mm}
 .s-sticker .cfoot .credit{display:none}
 .s-sticker .cbrand{gap:1.6mm}
 .s-sticker .cbrand img{width:5.4mm;height:5.4mm}
@@ -88,19 +95,43 @@ body{font-family:'Cairo','Noto Sans Arabic',sans-serif;color:var(--ink);-webkit-
 .s-sticker .for-a4{display:none}
 .s-sticker .for-sticker{display:block}
 
-/* ---- dark template ---- */
-.t-dark .card{background:var(--g900);color:var(--cream)}
-.t-dark .cbrand .nm{color:#fff}
-.t-dark .cbrand .nm small{color:#B9CDBF}
-.t-dark .ckick{background:rgba(255,255,255,.12);color:#F5E3BE}
-.t-dark .cchip{background:rgba(242,169,59,.16);color:#F7DCA6}
-.t-dark .cname{color:#fff}
-.t-dark .ctag{color:#C3D5C9}
-.t-dark .cqr{border-color:var(--amber);background:#fff}
-.t-dark .ccta{color:#fff}
-.t-dark .ccta small{color:#C3D5C9}
-.t-dark .curl{color:#9DB3A5}
-.t-dark .cfoot{border-color:rgba(255,255,255,.18);color:#A8BFB0}
+/* ---- variant: minimal (clean, no pills, thin rules) ---- */
+.v-minimal .ckick{display:none}
+.v-minimal .cchip{background:none;padding:0;color:var(--c-muted);font-size:3mm;gap:1.6mm}
+.v-minimal .cname{font-weight:800;letter-spacing:-.2mm}
+.v-minimal .cqr{border-width:.4mm;border-radius:2.5mm;padding:5mm}
+.v-minimal .cqr svg{width:76mm;height:76mm}
+.v-minimal .cfoot{border-top:.25mm solid var(--c-line)}
+.s-sticker.v-minimal .cchip{font-size:2.2mm}
+.s-sticker.v-minimal .cqr{padding:1.2mm;border-radius:1.6mm;border-width:.3mm}
+.s-sticker.v-minimal .cqr svg{width:23mm;height:23mm}
+
+/* ---- variant: bold (huge type, thick QR frame, filled footer strip) ---- */
+.v-bold .cname{font-size:15mm;line-height:1.15}
+.v-bold .ckick{background:var(--c-accent);color:var(--c-accent-ink)}
+.v-bold .cqr{border-width:2.4mm;border-radius:6mm}
+.v-bold .cfoot{background:var(--c-accent);color:var(--c-accent-ink);border:0;border-radius:3mm;padding:3.5mm 5mm}
+.s-sticker.v-bold .cname{font-size:6.8mm}
+.s-sticker.v-bold .cqr{border-width:1mm;border-radius:2.2mm}
+.s-sticker.v-bold .cfoot{padding:1mm 1.6mm;border-radius:1.4mm;font-size:1.7mm}
+
+/* ---- variant: frame (double rule, medallion QR) ---- */
+.s-a4.v-frame .card{padding:26mm 24mm}
+.v-frame .card::after{content:"";position:absolute;inset:7mm;border:1.2mm solid var(--c-accent);border-radius:6mm;pointer-events:none;z-index:0}
+.v-frame .card::before{content:"";position:absolute;inset:9.5mm;border:.35mm solid var(--c-accent);border-radius:4.5mm;pointer-events:none;opacity:.45;z-index:0}
+.v-frame .cqr{border-radius:50%;padding:13mm}
+.v-frame .cqr svg{width:58mm;height:58mm}
+.v-frame .ckick{background:none;color:var(--c-accent);padding:0;letter-spacing:.3mm}
+.s-sticker.v-frame .card::after{inset:1.8mm;border-width:.5mm;border-radius:2mm}
+.s-sticker.v-frame .card::before{inset:2.9mm;border-width:.2mm;border-radius:1.4mm}
+.s-sticker.v-frame .cqr{border-radius:50%;padding:3.2mm}
+.s-sticker.v-frame .cqr svg{width:18mm;height:18mm}
+
+/* ---- background patterns ---- */
+.p-dots .cdeco{background-image:radial-gradient(var(--c-accent) 1.1px, transparent 1.2px);background-size:7mm 7mm;opacity:.12}
+.p-glow .cdeco{background:radial-gradient(circle at 12% -8%,var(--c-accent) 0,transparent 42%),radial-gradient(circle at 106% 108%,var(--c-accent) 0,transparent 38%);opacity:.22}
+.p-stripes .cdeco{background-image:repeating-linear-gradient(45deg,var(--c-accent) 0 .8mm,transparent .8mm 7mm);opacity:.07}
+.s-sticker.p-dots .cdeco{background-size:4mm 4mm;opacity:.10}
 
 /* ---- print ---- */
 @media print{
@@ -116,7 +147,7 @@ body{font-family:'Cairo','Noto Sans Arabic',sans-serif;color:var(--ink);-webkit-
 @endif
 </style>
 </head>
-<body class="s-{{ $size }} t-{{ $template }}">
+<body class="s-{{ $size }} v-{{ $tpl['variant'] }} p-{{ $tpl['pattern'] }} t-{{ $template }}">
 
 <div class="bar">
   <div class="grp">
@@ -124,13 +155,15 @@ body{font-family:'Cairo','Noto Sans Arabic',sans-serif;color:var(--ink);-webkit-
     <span class="ttl">{{ $place->name }}</span>
   </div>
   <div class="grp">
-    <a class="{{ $template === 'classic' ? 'on' : '' }}" href="?t=classic&s={{ $size }}">قالب كلاسيك</a>
-    <a class="{{ $template === 'dark' ? 'on' : '' }}" href="?t=dark&s={{ $size }}">قالب غامق</a>
+    @foreach ($templates as $id => $t)
+      <a class="{{ $template === $id ? 'on' : '' }}" href="?t={{ $id }}&s={{ $size }}">{{ $t['label'] }}</a>
+    @endforeach
+    <span class="sep"></span>
     <a class="{{ $size === 'a4' ? 'on' : '' }}" href="?t={{ $template }}&s=a4">A4</a>
-    <a class="{{ $size === 'sticker' ? 'on' : '' }}" href="?t={{ $template }}&s=sticker">ستيكر 8.5×5.5</a>
+    <a class="{{ $size === 'sticker' ? 'on' : '' }}" href="?t={{ $template }}&s=sticker">ستيكر</a>
   </div>
   <div class="grp">
-    <span class="hint">في الطباعة اختار «حجم فعلي 100%» و«خلفيات رسومات»</span>
+    <span class="hint">في الطباعة: «حجم فعلي 100%» + «خلفيات ورسومات»</span>
     <button type="button" onclick="window.print()">طباعة / PDF</button>
     <a href="{{ route('admin.qr.png', $place) }}">PNG</a>
     <a href="{{ route('admin.qr.svg', $place) }}">SVG</a>
@@ -140,39 +173,9 @@ body{font-family:'Cairo','Noto Sans Arabic',sans-serif;color:var(--ink);-webkit-
 @include('components.partials.icons')
 
 <div class="stage">
-  <div class="card">
-    <div class="chead">
-      <div class="cbrand">
-        <img src="{{ asset('images/logo-icon.svg') }}" alt="">
-        <div class="nm">{{ $site }}<small>دليل القرية</small></div>
-      </div>
-      <div class="ckick">بطاقة المكان</div>
-    </div>
-
-    <div class="cmain">
-      @if ($place->category)
-        <div class="cchip"><svg class="ic"><use href="#i-{{ $place->category->icon ?? 'pin' }}"/></svg>{{ $place->category->name }}</div>
-      @endif
-      <h1 class="cname">{{ $place->name }}</h1>
-      @if (filled($place->tagline))
-        <p class="ctag">{{ $place->tagline }}</p>
-      @endif
-    </div>
-
-    <div class="cscan">
-      <div class="cqr">{!! $qr !!}</div>
-      <div class="ccta">
-        <span class="for-a4">امسح الكود بكاميرا الموبايل<br>وشوف كل حاجة عن المكان على {{ $site }}</span>
-        <span class="for-sticker">امسح وشوف المكان على {{ $site }}</span>
-        <small>المواعيد • التليفون • المكان على الخريطة</small>
-      </div>
-      <div class="curl">{{ $short }}</div>
-    </div>
-
-    <div class="cfoot">
-      <span class="credit">تصميم وتطوير: Ismail Mohamed و محمد فوزي</span>
-      <span>{{ $site }} — دليل خدمات القرية</span>
-    </div>
+  <div class="card" style="--c-bg:{{ $tpl['vars']['bg'] }};--c-ink:{{ $tpl['vars']['ink'] }};--c-muted:{{ $tpl['vars']['muted'] }};--c-accent:{{ $tpl['vars']['accent'] }};--c-accent-ink:{{ $tpl['vars']['accent-ink'] }};--c-soft:{{ $tpl['vars']['soft'] }};--c-line:{{ $tpl['vars']['line'] }};--c-qr:{{ $tpl['vars']['qr'] }}">
+    <div class="cdeco"></div>
+    @include('qr-templates.'.$template)
   </div>
 </div>
 

@@ -156,4 +156,42 @@ class QrCardTest extends TestCase
         $this->assertStringContainsString('svg', (string) $svg->headers->get('content-type'));
         $this->assertStringStartsWith('<svg', $svg->getContent());
     }
+
+    public function test_every_template_file_is_discovered_and_renders_in_both_sizes(): void
+    {
+        $files = glob(resource_path('views/qr-templates/*.blade.php'));
+        $ids = \App\Support\QrTemplates::ids();
+        $this->assertGreaterThanOrEqual(6, count($ids));
+        $this->assertCount(count($files), $ids);
+
+        $place = $this->place();
+        foreach ($ids as $id) {
+            foreach (['a4', 'sticker'] as $size) {
+                $this->actingAs($this->admin())
+                    ->get(route('admin.qr.card', ['place' => $place, 't' => $id, 's' => $size]))
+                    ->assertOk()
+                    ->assertSee('t-'.$id, false)
+                    ->assertSee($place->name);
+            }
+        }
+    }
+
+    public function test_every_template_keeps_the_code_dark_on_white(): void
+    {
+        foreach (\App\Support\QrTemplates::all() as $id => $t) {
+            $hex = ltrim($t['vars']['qr-ink'], '#');
+            $this->assertSame(6, strlen($hex), $id);
+            [$r, $g, $b] = [hexdec(substr($hex, 0, 2)), hexdec(substr($hex, 2, 2)), hexdec(substr($hex, 4, 2))];
+            $lum = (0.2126 * $r + 0.7152 * $g + 0.0722 * $b) / 255;
+            $this->assertLessThan(0.3, $lum, "$id QR ink too light");
+        }
+    }
+
+    public function test_the_picker_lists_every_template(): void
+    {
+        $page = $this->actingAs($this->admin())->get('/admin/qr')->assertOk();
+        foreach (\App\Support\QrTemplates::all() as $t) {
+            $page->assertSee($t['label']);
+        }
+    }
 }
