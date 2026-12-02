@@ -40,6 +40,8 @@ class Teachers extends Component
 
     public ?int $editingId = null;
 
+    public string $search = '';
+
     public function resetForm(): void
     {
         $this->reset('name', 'subject', 'stages', 'phone', 'whatsapp', 'address', 'priceNote', 'bio', 'tagsText', 'editingId');
@@ -139,7 +141,7 @@ class Teachers extends Component
     public function render()
     {
         return view('livewire.admin.teachers', [
-            'teachers' => Teacher::with('tags')->orderBy('sort_order')->orderBy('id')->get(),
+            'teachers' => Teacher::with('tags')->when(trim($this->search) !== '', fn ($q) => $q->search($this->search))->orderBy('sort_order')->orderBy('id')->get(),
         ])->layout('components.layouts.admin', ['title' => 'المدرسين والسناتر']);
     }
 }

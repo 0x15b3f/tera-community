@@ -92,6 +92,10 @@
     </form>
 
     <div class="apanel">
+      <div class="asearch" style="display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:8px 12px;margin-bottom:12px;max-width:340px">
+        <svg class="ic" style="width:16px;height:16px;color:var(--muted)"><use href="#i-search"/></svg>
+        <input type="search" wire:model.live.debounce.400ms="search" placeholder="ابحث في المدرسين والسناتر…" style="border:none;background:transparent;outline:none;font-family:inherit;font-size:12.5px;font-weight:700">
+      </div>
       <table class="atable">
         <thead><tr><th>الاسم</th><th>النوع</th><th>المادة</th><th>التليفون</th><th>الحالة</th><th>إجراءات</th></tr></thead>
         <tbody>
