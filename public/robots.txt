@@ -3,5 +3,6 @@ Allow: /
 Disallow: /admin
 Disallow: /livewire
 Disallow: /search
+Disallow: /order/
 
 Sitemap: https://tera-app.infinityfree.me/sitemap.xml

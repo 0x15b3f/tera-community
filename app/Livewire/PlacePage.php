@@ -122,8 +122,8 @@ class PlacePage extends Component
             'canonical' => route('place', $this->place->slug),
             'noindex' => ! config('tera.index_directory'),
             'ogType' => 'place',
-            'schema' => array_filter([
-                '@context' => 'https://schema.org',
+            'schema' => \App\Support\Seo::graph(array_filter([
+                '@id' => route('place', $this->place->slug).'#place',
                 '@type' => 'LocalBusiness',
                 'name' => $this->place->name,
                 'description' => $this->place->tagline ?: $this->place->description,
@@ -145,7 +145,11 @@ class PlacePage extends Component
                     'ratingValue' => (float) $this->place->rating,
                     'reviewCount' => $this->place->reviews_count,
                 ] : null,
-            ]),
+            ]), \App\Support\Seo::breadcrumbs(array_filter([
+                'الرئيسية' => url('/'),
+                (string) ($this->place->category->name ?? '') => $this->place->category ? route('category', $this->place->category->slug) : null,
+                $this->place->name => route('place', $this->place->slug),
+            ]))),
         ]);
     }
 }

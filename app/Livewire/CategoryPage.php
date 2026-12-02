@@ -62,6 +62,18 @@ class CategoryPage extends Component
             'description' => $this->category->name.' في قرية تيره (تيرة): دليل كامل بالأماكن والأرقام والعناوين على الخريطة.',
             'canonical' => route('category', $this->category->slug),
             'noindex' => ! config('tera.index_directory'),
+            'schema' => \App\Support\Seo::graph(
+                [
+                    '@type' => 'CollectionPage',
+                    'name' => $this->category->name.' في قرية تيره',
+                    'url' => route('category', $this->category->slug),
+                    'inLanguage' => 'ar',
+                ],
+                \App\Support\Seo::breadcrumbs([
+                    'الرئيسية' => url('/'),
+                    $this->category->name => route('category', $this->category->slug),
+                ])
+            ),
         ]);
     }
 }
