@@ -265,4 +265,20 @@ class QrCardTest extends TestCase
             }
         }
     }
+
+    public function test_an_old_template_that_still_reads_place_keeps_working(): void
+    {
+        $file = resource_path('views/qr-templates/zz-legacy.blade.php');
+        file_put_contents($file, "{{-- qr-template: {\"label\":\"Old\"} --}}\n<div class=\"cmain\"><h1 class=\"cname\">{{ \$place->name }}</h1>@if (\$place->category)<span>{{ \$place->category->name }}</span>@endif</div>\n");
+        try {
+            $place = $this->place();
+            $this->actingAs($this->admin())->get(route('admin.qr.card', ['place' => $place, 't' => 'zz-legacy']))
+                ->assertOk()->assertSee($place->name);
+            $driver = \App\Models\Driver::firstOrFail();
+            $this->actingAs($this->admin())->get(route('admin.qr.item', ['driver', $driver->getKey(), 't' => 'zz-legacy']))
+                ->assertOk()->assertSee($driver->name);
+        } finally {
+            @unlink($file);
+        }
+    }
 }

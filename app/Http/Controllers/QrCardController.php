@@ -62,6 +62,14 @@ class QrCardController extends Controller
         return response()
             ->view('admin.qr-card', [
                 'item' => $item,
+                // Compatibility: template files from before rev10 still read $place.
+                // If one of them is left on the server, the card keeps working.
+                'place' => (object) [
+                    'name' => $item->name,
+                    'tagline' => $item->tagline,
+                    'slug' => $item->key,
+                    'category' => filled($item->label) ? (object) ['name' => $item->label, 'icon' => $item->icon] : null,
+                ],
                 'template' => $template,
                 'tpl' => $tpl,
                 'templates' => QrTemplates::all(),
