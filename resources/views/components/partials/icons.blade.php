@@ -17,6 +17,7 @@
 <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0z"/><path d="M16 5.5a3.5 3.5 0 0 1 0 6.5M17.8 14.9a5.5 5.5 0 0 1 2.7 5.1"/></symbol>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></symbol>
 <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-qr" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.5"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.5"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.5"/><path d="M14 14h2.6v2.6H14zM19.4 14H21v2.6M14 19.4h2.6M19.4 19.4H21v-2.6"/></symbol>
 <symbol id="i-chev" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></symbol>
 <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 5 1.8 6.4 1.8 6.4H4.2S6 14 6 9z"/><path d="M10 19a2.2 2.2 0 0 0 4 0"/></symbol>
 <symbol id="i-landmark" viewBox="0 0 24 24"><path d="M3 21h18M5.5 21v-9M10 21v-9M14 21v-9M18.5 21v-9M3 12l9-7 9 7z"/></symbol>

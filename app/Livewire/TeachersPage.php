@@ -13,6 +13,15 @@ class TeachersPage extends Component
 
     public string $stage = 'all';
 
+    public function mount(): void
+    {
+        // /teachers?type=private or ?type=center comes from the «مدرسين» and
+        // «سناتر» tiles; anything else opens the full list.
+        $type = (string) request('type', 'all');
+
+        $this->type = in_array($type, ['private', 'center'], true) ? $type : 'all';
+    }
+
     public function setType(string $type): void
     {
         $this->type = $type;

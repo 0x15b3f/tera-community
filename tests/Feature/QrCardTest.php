@@ -1,0 +1,159 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Place;
+use App\Models\User;
+use App\Support\QrCode;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class QrCardTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->seed();
+    }
+
+    private function admin(): User
+    {
+        return User::where('is_admin', true)->firstOrFail();
+    }
+
+    private function place(): Place
+    {
+        return Place::where('is_active', true)
+            ->where('status', Place::STATUS_APPROVED)
+            ->firstOrFail();
+    }
+
+    public function test_the_encoder_builds_a_square_matrix_with_finder_patterns(): void
+    {
+        $url = 'https://example.test/p/some-place';
+        $matrix = QrCode::encode($url, 'M');
+        $size = count($matrix);
+
+        $this->assertSame(QrCode::size(QrCode::pickVersion(strlen($url), 'M')), $size);
+        $this->assertSame($size % 4, 1);
+        foreach ($matrix as $row) {
+            $this->assertCount($size, $row);
+        }
+
+        // Top-left finder: dark ring, light ring, 3x3 dark core.
+        $this->assertTrue($matrix[0][0]);
+        $this->assertFalse($matrix[1][1]);
+        $this->assertTrue($matrix[2][2]);
+        $this->assertTrue($matrix[3][3]);
+
+        // Timing pattern runs between the finders on row 6.
+        $this->assertTrue($matrix[6][8]);
+        $this->assertFalse($matrix[6][9]);
+    }
+
+    public function test_more_text_picks_a_bigger_version_and_too_much_is_refused(): void
+    {
+        $this->assertGreaterThan(QrCode::pickVersion(20, 'M'), QrCode::pickVersion(200, 'M'));
+        $this->assertGreaterThan(QrCode::pickVersion(40, 'L'), QrCode::pickVersion(40, 'H'));
+
+        $this->expectException(\InvalidArgumentException::class);
+        QrCode::encode(str_repeat('a', 800), 'H');
+    }
+
+    public function test_the_svg_and_png_renders_are_well_formed(): void
+    {
+        $svg = QrCode::svg('https://example.test/p/x');
+        $this->assertStringStartsWith('<svg', $svg);
+        $this->assertStringContainsString('</svg>', $svg);
+        $this->assertStringContainsString('shape-rendering="crispEdges"', $svg);
+
+        if (extension_loaded('gd')) {
+            $png = QrCode::png('https://example.test/p/x', 8);
+            $this->assertSame("\x89PNG", substr($png, 0, 4));
+        }
+    }
+
+    public function test_guests_and_non_admins_cannot_open_the_qr_pages(): void
+    {
+        $place = $this->place();
+
+        $this->get('/admin/qr')->assertRedirect(route('login'));
+        $this->get(route('admin.qr.card', $place))->assertRedirect(route('login'));
+        $this->get(route('admin.qr.png', $place))->assertRedirect(route('login'));
+
+        $user = User::factory()->create();
+        $this->actingAs($user)->get('/admin/qr')->assertForbidden();
+        $this->actingAs($user)->get(route('admin.qr.card', $place))->assertForbidden();
+        $this->actingAs($user)->get(route('admin.qr.png', $place))->assertForbidden();
+        $this->actingAs($user)->get(route('admin.qr.svg', $place))->assertForbidden();
+    }
+
+    public function test_the_admin_sees_every_place_with_a_card_button(): void
+    {
+        $place = $this->place();
+
+        $this->actingAs($this->admin())->get('/admin/qr')
+            ->assertOk()
+            ->assertSee('كروت QR')
+            ->assertSee($place->name)
+            ->assertSee(route('admin.qr.card', $place), false);
+    }
+
+    public function test_the_card_page_carries_the_place_name_and_a_qr(): void
+    {
+        $place = $this->place();
+
+        $this->actingAs($this->admin())->get(route('admin.qr.card', $place))
+            ->assertOk()
+            ->assertSee($place->name)
+            ->assertSee($place->slug)
+            ->assertSee('shape-rendering="crispEdges"', false)
+            ->assertSee('s-a4', false)
+            ->assertSee('t-classic', false)
+            ->assertSee('noindex', false);
+    }
+
+    public function test_the_card_switches_template_and_size(): void
+    {
+        $place = $this->place();
+
+        $this->actingAs($this->admin())
+            ->get(route('admin.qr.card', ['place' => $place, 't' => 'dark', 's' => 'sticker']))
+            ->assertOk()
+            ->assertSee('s-sticker', false)
+            ->assertSee('t-dark', false)
+            ->assertSee('size:85mm 55mm', false);
+    }
+
+    public function test_junk_parameters_fall_back_to_the_default_card(): void
+    {
+        $place = $this->place();
+
+        $this->actingAs($this->admin())
+            ->get(route('admin.qr.card', ['place' => $place, 't' => '"><script>', 's' => 'huge']))
+            ->assertOk()
+            ->assertSee('t-classic', false)
+            ->assertSee('s-a4', false)
+            ->assertDontSee('<script>alert', false);
+    }
+
+    public function test_the_png_and_svg_downloads_return_files(): void
+    {
+        $place = $this->place();
+
+        $png = $this->actingAs($this->admin())->get(route('admin.qr.png', $place));
+        $png->assertOk();
+        $this->assertStringStartsWith('attachment;', $png->headers->get('content-disposition'));
+
+        if (extension_loaded('gd')) {
+            $this->assertSame("\x89PNG", substr($png->getContent(), 0, 4));
+        }
+
+        $svg = $this->actingAs($this->admin())->get(route('admin.qr.svg', $place));
+        $svg->assertOk();
+        $this->assertStringContainsString('svg', (string) $svg->headers->get('content-type'));
+        $this->assertStringStartsWith('<svg', $svg->getContent());
+    }
+}

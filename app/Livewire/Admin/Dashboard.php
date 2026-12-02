@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Admin;
 
+use App\Models\DriverOrder;
 use App\Models\Message;
 use App\Models\Offer;
 use App\Models\PageView;
@@ -27,6 +28,7 @@ class Dashboard extends Component
             'newMessages' => Message::new()->count(),
             'pendingPlaces' => Place::pending()->count(),
             'openReports' => PlaceReport::whereNull('handled_at')->count(),
+            'newOrders' => DriverOrder::where('status', 'new')->count(),
             'latestPlaces' => Place::with('category')->latest('updated_at')->take(8)->get(),
         ])->layout('components.layouts.admin', ['title' => 'لوحة التحكم']);
     }

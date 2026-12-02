@@ -5,7 +5,7 @@
     <div class="sec-head"><h2><svg class="ic"><use href="#i-grid"/></svg>كل التصنيفات</h2></div>
     <div class="cat-grid">
       @foreach ($categories as $category)
-        <a class="cat" href="{{ route('category', $category->slug) }}" wire:navigate>
+        <a class="cat" href="{{ category_link($category) }}" wire:navigate>
           <div class="ci {{ $category->theme }}"><svg class="ic"><use href="#{{ $category->icon }}"/></svg></div>{{ $category->name }}
         </a>
       @endforeach

@@ -11,6 +11,7 @@
           <div class="pactions">
             <a class="abtn solid" href="{{ tel_link($driver->phone) }}"><svg class="ic"><use href="#i-phone"/></svg>اتصال</a>
             <a class="abtn wa" href="{{ wa_link($driver->whatsapp ?? $driver->phone) }}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>واتساب</a>
+            <a class="abtn" href="{{ route('order', $driver) }}" wire:navigate><svg class="ic"><use href="#i-cart"/></svg>اطلب أوردر</a>
           </div>
         </div>
       </div>

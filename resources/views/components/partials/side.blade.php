@@ -7,6 +7,8 @@
         ['admin.offers', 'i-tag', 'العروض والإعلانات'],
         ['admin.posts', 'i-news', 'أخبار المجتمع'],
         ['admin.drivers', 'i-bus', 'سواقين المواصلات'],
+        ['admin.orders', 'i-cart', 'أوردرات السواقين'],
+        ['admin.qr', 'i-qr', 'كروت QR'],
         ['admin.about', 'i-landmark', 'صفحة عن القرية'],
         ['admin.martyrs', 'i-heart', 'شهداء القرية'],
         ['admin.messages', 'i-comment', 'طلبات ورسايل'],

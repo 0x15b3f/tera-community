@@ -17,6 +17,15 @@ class CategoryPage extends Component
     public function mount(Category $category): void
     {
         $this->category = $category;
+
+        // «مدرسين» and «سناتر» hold no places; their content is the teachers
+        // page. Old links (shared, bookmarked, indexed) land here, so send
+        // them on instead of showing an empty list.
+        $teacherType = ['teachers' => 'private', 'centers' => 'center'][$category->slug] ?? null;
+
+        if ($teacherType) {
+            $this->redirectRoute('teachers', ['type' => $teacherType], navigate: true);
+        }
     }
 
     public function setFilter(string $filter): void

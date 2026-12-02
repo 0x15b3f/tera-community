@@ -21,11 +21,18 @@
       </a>
     @endif
 
+    @if ($newOrders > 0)
+      <a class="flash warn" href="{{ route('admin.orders') }}" wire:navigate style="display:block">
+        عندك {{ ar_num($newOrders) }} أوردر جديد من صفحة السواقين. اضغط تشوفهم.
+      </a>
+    @endif
+
     <div class="astats">
       <div class="astat"><div class="ai t-green"><svg class="ic"><use href="#i-pin"/></svg></div><div><b>{{ ar_num($placesCount) }}</b><span>مكان وخدمة مسجلة</span></div></div>
       <div class="astat"><div class="ai t-amber"><svg class="ic"><use href="#i-tag"/></svg></div><div><b>{{ ar_num($offersCount) }}</b><span>عروض نشطة دلوقتي</span></div></div>
       <div class="astat"><div class="ai t-blue"><svg class="ic"><use href="#i-news"/></svg></div><div><b>{{ ar_num($postsCount) }}</b><span>خبر منشور في المجتمع</span></div></div>
       <div class="astat"><div class="ai t-purple"><svg class="ic"><use href="#i-eye"/></svg></div><div><b>{{ ar_num($viewsToday) }}</b><span>زيارة النهارده</span></div></div>
+      <div class="astat"><div class="ai t-gray"><svg class="ic"><use href="#i-cart"/></svg></div><div><b>{{ ar_num($newOrders) }}</b><span>أوردر سواقين جديد</span></div></div>
     </div>
 
     <div class="apanel">

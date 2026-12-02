@@ -47,6 +47,22 @@ if (! function_exists('setting')) {
     }
 }
 
+if (! function_exists('category_link')) {
+    /**
+     * «مدرسين» and «سناتر» are place categories with no places: the teachers
+     * live in their own table and have their own page. Their tile has to open
+     * that page, not an empty list.
+     */
+    function category_link(\App\Models\Category $category): string
+    {
+        $teacherType = ['teachers' => 'private', 'centers' => 'center'][$category->slug] ?? null;
+
+        return $teacherType
+            ? route('teachers', ['type' => $teacherType])
+            : route('category', $category->slug);
+    }
+}
+
 if (! function_exists('wa_link')) {
     /**
      * Build a wa.me link from a local Egyptian number, optionally with the
