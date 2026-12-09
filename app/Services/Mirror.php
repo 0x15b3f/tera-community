@@ -150,7 +150,7 @@ class Mirror
         $header = self::base64Url(json_encode(['alg' => 'RS256', 'typ' => 'JWT']));
         $claims = self::base64Url(json_encode([
             'iss' => $account['client_email'],
-            'scope' => 'https://www.googleapis.com/auth/firebase.database',
+            'scope' => 'https://www.googleapis.com/auth/firebase.database https://www.googleapis.com/auth/userinfo.email',
             'aud' => 'https://oauth2.googleapis.com/token',
             'iat' => $now,
             'exp' => $now + 3600,
